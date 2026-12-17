@@ -42,9 +42,28 @@
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
 
 .careerlink{color:var(--accent);display:inline-block;margin-top:8px;font-size:14px}@media print{.careerlink{display:none}}
+
+body>header{position:relative;z-index:5}
+.project-nav{position:relative;--highlight:var(--accent,var(--tone))}
+.project-nav button{display:flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;background:none;border:0;padding:7px 0;font:inherit;cursor:pointer}
+.project-nav button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.project-nav button[aria-expanded=true]{color:var(--highlight)}
+.project-nav button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#project-list{position:absolute;top:100%;right:-14px;padding-top:9px;width:310px;max-width:100%}
+@media(min-width:801px){#project-list{max-width:none}}
+#project-list>div{background:#fff;border:1px solid var(--line);box-shadow:0 16px 42px #24241916;border-radius:15px;padding:6px}
+#project-list a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
+#project-list a:hover,#project-list a:focus-visible{color:var(--highlight);background:#f6f6f2}
+#project-list img{width:34px;height:34px;object-fit:contain;border-radius:9px;flex:none}
+#project-list .music{background:#111119;padding:2px;width:40px;height:30px;margin-inline:-3px}
+#project-list small{display:block;font:12px/1.6 Arial,sans-serif;color:#696964;letter-spacing:0}
+#project-list .all{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;margin:3px 6px 0;padding:11px 7px 7px;color:var(--highlight);font-size:13px}
+@media(max-width:800px){.project-nav{position:static}#project-list{top:calc(100% - 7px);right:0}body>header nav{font-size:13px}}
+@media(max-width:480px){body>header nav{font-size:clamp(12px,3.55vw,14px);gap:6px}#project-list{width:100%}body>header .logo{flex-shrink:0}}
+@media print{.project-nav{display:none}}
 </style></head>
 <body id="top">
-<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="aoshuo.html">傲朔科技</a><a href="live.html">字节跳动</a><a href="search.html">百度搜索</a><a class="pill" href="#contact">联系我 ↗</a></nav></header>
+<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="aoshuo.html">傲朔科技</a><a href="live.html">字节跳动</a><a href="search.html">百度搜索</a><div class="project-nav"><button type="button" aria-expanded="false" aria-controls="project-list">精选项目</button><div id="project-list" hidden><div><a href="aoshuo.html"><img alt="" class="" src="brand/aoshuo.svg"><span><small>傲朔科技</small>从设计草图到工厂生产</span></a><a href="cost.html"><img alt="" class="music" src="brand/tiktok.png"><span><small>TikTok LIVE</small>全球直播成本治理</span></a><a href="search.html"><img alt="" class="" src="brand/baidu.png"><span><small>百度搜索</small>为小说频道找到第一批读者</span></a><a class="all" href="#work">查看全部项目<span>→</span></a></div></div></div><a class="pill" href="#contact">联系我 ↗</a></nav></header>
 <main>
 <section class="hero"><div><div class="mono"><i class="dot"></i> SHENZHEN, CN &nbsp; / &nbsp; 深圳</div>
 <h1>杨贺林<span>Kevin Yang</span></h1>
@@ -155,4 +174,28 @@ visual.onpointerup=e=>{if(start===null)return;start=null;if(Math.abs(drag)>35)sh
 visual.onpointercancel=()=>{start=null;drag=0;refresh()};
 banner.onclick=e=>{if(e.detail&&visual.contains(e.target)&&Math.abs(drag)>6)e.preventDefault();drag=0};
 show(0)
+</script><script>
+(()=>{
+ const menu=document.querySelector('.project-nav'),trigger=menu.querySelector('button'),list=menu.querySelector('#project-list'),items=[...list.querySelectorAll('a')];
+ let timer,hovered=false;
+ function setOpen(open,hover=false){
+   clearTimeout(timer);hovered=open&&hover;list.hidden=!open;
+   trigger.setAttribute('aria-expanded',String(open))
+ }
+ trigger.onclick=()=>setOpen(list.hidden||hovered);
+ menu.onpointerenter=e=>{if(e.pointerType==='mouse'&&list.hidden&&matchMedia('(hover:hover)').matches)setOpen(true,true)};
+ menu.onpointerleave=()=>{if(hovered&&!menu.contains(document.activeElement))timer=setTimeout(()=>setOpen(false),160)};
+ menu.onpointerover=()=>clearTimeout(timer);
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))setOpen(false)});
+ document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setOpen(false)});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!list.hidden){setOpen(false);trigger.focus();return}
+   if(!menu.contains(e.target)||!['ArrowDown','ArrowUp'].includes(e.key))return;
+   e.preventDefault();setOpen(true);
+   const i=items.indexOf(e.target),d=e.key==='ArrowDown'?1:-1;
+   items[i===-1?(d>0?0:items.length-1):(i+d+items.length)%items.length].focus()
+ });
+ list.onclick=()=>setOpen(false);
+ window.addEventListener('pageshow',()=>setOpen(false))
+})();
 </script></body></html>
