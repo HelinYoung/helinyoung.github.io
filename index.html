@@ -24,27 +24,45 @@
 .cta{white-space:nowrap;font-size:13px;font-weight:bold;color:var(--accent)}figcaption{margin:12px 4% 0;gap:6px}.direct{gap:17px;letter-spacing:0;font:13px Arial}.direct a{padding:6px 0;border-bottom:2px solid transparent}.direct .current{font-weight:600;color:var(--accent);border-color:currentColor}
 @media(max-width:1000px){.jump,figcaption{margin-inline:0}.direct{gap:9px;font-size:12px}.jump b{font-size:15px}.controls{gap:3px}.controls button{width:30px;height:30px}}
 @media(max-width:380px){.jump b{font-size:14px}.cta{font-size:12px}.jump small{font-size:11px}.direct{gap:7px;font-size:11px}}
+.brand{aspect-ratio:1.54;display:grid;position:relative;overflow:hidden;border-radius:20px;isolation:isolate;container-type:inline-size;touch-action:pan-y;user-select:none}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s;pointer-events:none}
+.slide.active{opacity:1}
+.slide img{display:block;pointer-events:none}
+.as{background:linear-gradient(135deg,#f2efff,#e3ddff);color:#261a47;font-size:7.3cqw;letter-spacing:-.04em;font-weight:700;gap:3cqw}
+.as img{width:15%}
+.as:before{content:"";position:absolute;inset:0;background:linear-gradient(#6442c318 1px,transparent 1px),linear-gradient(90deg,#6442c318 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(135deg,black,transparent 42%,transparent 55%,black)}
+.as:after,.bd:after{position:absolute;content:"";width:76%;aspect-ratio:1;border:1px solid #6952cd1c;border-radius:50%;box-shadow:0 0 0 6cqw #7156db06,0 0 0 13cqw #7156db06}
+.tt{background:radial-gradient(ellipse at 5% 120%,#10a7a655,transparent 52%),radial-gradient(ellipse at 100% -25%,#ec185458,transparent 49%),#101016}
+.tt img{width:58%;margin-left:-4%}
+.tt b{font:800 4.8cqw/1 Arial;color:white;background:#f22555;border-radius:1.1cqw;padding:1.25cqw 1.6cqw;letter-spacing:.04em}
+.bd{background:linear-gradient(145deg,#e3edff,#f5faff 60%,#d9e6ff);gap:4cqw}
+.bd img{width:37%}.bd b{display:flex;align-items:center;gap:1.5cqw;font-size:5cqw;color:#205abe;border-left:1px solid #aebede;padding-left:4cqw;line-height:1.9}
+.bd svg{width:8cqw}.bd:after{width:90%;border-color:#3779ee1a}
+@media(max-width:730px){header{height:auto;flex-wrap:wrap;padding:18px 0 12px;gap:16px;position:relative}header nav{width:100%;justify-content:space-between;gap:8px;font-size:14px}header nav a:nth-child(2){display:block}nav .pill{position:absolute;right:0;top:16px;font-size:13px}.hero{padding-top:34px}figure{margin-top:30px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+
+.careerlink{color:var(--accent);display:inline-block;margin-top:8px;font-size:14px}@media print{.careerlink{display:none}}
 </style></head>
 <body id="top">
-<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="#work">项目作品</a><a href="#career">职业经历</a><a class="pill" href="#contact">联系我 ↗</a></nav></header>
+<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="aoshuo.html">傲朔科技</a><a href="live.html">字节跳动</a><a href="search.html">百度搜索</a><a class="pill" href="#contact">联系我 ↗</a></nav></header>
 <main>
 <section class="hero"><div><div class="mono"><i class="dot"></i> SHENZHEN, CN &nbsp; / &nbsp; 深圳</div>
 <h1>杨贺林<span>Kevin Yang</span></h1>
 <p class="role">AI 创新负责人 · 数据科学家</p>
-<p class="intro">我在傲基带队成立了傲朔科技，用 AI 把家具设计方案变成工厂能用的图纸。此前在 TikTok LIVE 做营收分析与成本治理，在百度做搜索大数据和推荐算法。</p>
+<p class="intro">我在傲基带队成立了傲朔科技，用 AI 把家具设计方案变成工厂能用的图纸。此前在字节跳动做音视频体验建模和 TikTok 直播数据分析，在百度做搜索大数据和推荐算法。</p>
 <div class="actions"><a class="primary" href="#work">查看项目<span>↓</span></a><button onclick="window.print()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>打印 / 保存简历</button></div>
 <p class="print">深圳 · 497129621@qq.com · helinyoung.github.io</p></div>
 <figure aria-label="项目轮播">
-<a id="caption" href="aoshuo.html" draggable="false"><canvas aria-hidden="true"></canvas><span class="jump"><span><small id="byline">01 / 03 · 傲朔科技</small><b id="topic">从设计草图到工厂生产</b></span><span class="cta">查看项目 ↗</span></span></a>
+<a id="caption" href="aoshuo.html" draggable="false"><span class="brand" aria-hidden="true"><span class="slide as active"><img src="brand/aoshuo.svg" alt="">傲朔科技</span><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span><span class="slide bd"><img src="brand/baidu.png" alt="百度"><b><svg viewBox="0 0 1024 1024"><path fill="currentColor" transform="translate(0 960) scale(1 -1)" d="M620.702 848.083c-46.389 0-81.116-22.337-102.612-55.752-20.202 35.315-57.99 55.766-111.023 55.766h-338.255v-762.339h317.906c43.448 0 94.683-12.812 105.968-42.358v-0.665c0-0.001 0-0.003 0-0.004 0-11.698 9.488-21.19 21.194-21.19 11.702 0 21.19 9.487 21.194 21.183h0.006c11.282 29.569 62.517 42.396 105.966 42.396h317.904v762.962h-338.25zM386.719 128.104c-44.593 0-275.521 0-275.521 0v677.649h296.715c52.435 0 84.775-35.211 84.775-84.72v-635.276c-28.713 25.194-64.079 40.787-105.968 42.346zM916.566 127.5c0 0-230.926 0-275.519 0-41.889-1.562-77.258-17.169-105.966-42.383v614.601c0 49.553 32.335 105.986 84.773 105.986h296.713v-678.203z"/></svg>小说频道</b></span></span><span class="jump"><span><small id="byline">01 / 03 · 傲朔科技</small><b id="topic">从设计草图到工厂生产</b></span><span class="cta">查看项目 ↗</span></span></a>
 <figcaption><div class="direct"><a href="aoshuo.html">傲朔</a><a href="live.html">TikTok LIVE</a><a href="search.html">百度</a></div><div class="controls"><button id="pause" aria-label="暂停轮播">Ⅱ</button><button aria-label="上一个项目" onclick="show(-1)">←</button><button aria-label="下一个项目" onclick="show(1)">→</button></div></figcaption></figure></section>
 <section id="work"><div class="heading"><h2>精选项目</h2><small>SELECTED WORK &nbsp; / &nbsp; 01–03</small></div><div class="projects">
 <button class="card" data-case="aoshuo"><span class="art" id="cad"></span><small>01　/　傲朔科技　·　2026</small><h3>从设计草图到工厂生产</h3><p>让 AI 参与家具选品、设计和工程制图，累计生成 200 多款方案，节省 40% 人工时间。</p><span class="more">阅读项目 ↗</span></button>
-<button class="card" data-case="live"><span class="art" id="wave"></span><small>02　/　TikTok LIVE　·　2020–2025</small><h3>拆解全球直播的收入与成本</h3><p>从送礼异常追到营收损失，从连麦行为追到带宽账单，推动直播单位成本年化下降 10%。</p><span class="more">阅读项目 ↗</span></button>
+<button class="card" data-case="live"><span class="art" id="wave"></span><small>02　/　TikTok LIVE　·　2025</small><h3>全球直播成本治理</h3><p>把连麦行为与带宽、内容分发和计算资源关联起来，推动直播单位成本年化下降 10%。</p><span class="more">阅读项目 ↗</span></button>
 <button class="card" data-case="search"><span class="art" id="net"></span><small>03　/　百度搜索　·　2017–2020</small><h3>为小说频道找到第一批读者</h3><p>从搜索行为中挖掘阅读兴趣，用协同过滤解决冷启动问题，持续推动频道增长至千万级日活。</p><span class="more">阅读项目 ↗</span></button>
 </div></section>
 <section id="career"><div class="heading"><h2>职业经历</h2><small>EXPERIENCE</small></div>
 <article><time>2026.02 — 至今</time><div><h3>傲基科技股份有限公司</h3><small>AI 创新部 · AI 创新负责人 · 深圳</small></div><div><p>负责 AI 业务规划、算法选型和产品落地，带领 25 人团队，围绕跨境家具行业孵化成立傲朔科技。</p><details><summary>产品与商业化</summary><p>深入工厂梳理流程，推进工业设计解决方案商业化，服务 10 多家付费客户，签约金额达百万元人民币。通过引进技术和自主二次开发，一年内落地覆盖 300 多家工厂的工业 SaaS 产品体系。</p></details></div></article>
-<article><time>2020.03 — 2025.12</time><div><h3>字节跳动</h3><small>TikTok LIVE · 数据分析 · 新加坡</small></div><div><p>从零组建 8 人数据科学团队，与数仓和算法团队一起建设直播营收、流媒体成本及用户体验指标体系，负责策略实验与收益评估。</p><details><summary>实验与数据科学</summary><p>设计 A/B 实验。对于无法随机分组的业务策略，使用双重差分（DID）、倾向性评分等方法评估效果。整理直播知识库、内容标签、画风分类与 Agent 评估体系。</p></details></div></article>
+<article><time>2020.03 — 2025.12</time><div><h3>字节跳动</h3><small>数据科学 · 抖音与 TikTok</small></div><div><p>2020 年加入字节跳动，参与抖音与 TikTok 业务拆分前的音视频体验分析与建模。2022 年转入 TikTok LIVE，赴新加坡负责营收性能、用户画像与策略实验。</p><details><summary>团队与数据科学</summary><p>从零组建 8 人数据科学团队。推动 2022 年营收缺陷治理，累计收益超过 1,000 万美元。设计 A/B 实验。对于无法随机分组的业务策略，使用双重差分（DID）、倾向性评分等方法评估效果。整理直播知识库、内容标签、画风分类与 Agent 评估体系。</p></details><a class="careerlink" href="live.html">查看字节完整经历 ↗</a></div></article>
 <article><time>2017.06 — 2020.03</time><div><h3>百度搜索公司</h3><small>UBS · 大数据开发 · 北京</small></div><div><p>搭建覆盖 10 亿搜索用户的实时指标体系，负责手机百度垂类数据挖掘、小说频道冷启动算法和在线推荐。</p><details><summary>实时计算与数仓</summary><p>自主开发流式计算算子，融合 PC 与移动端的展现、点击数据，实现分钟级告警，异常问题发现效率提升 35%。按用户、活动和内容建设垂类数仓，覆盖百度 30% 的用户和近 50% 的使用时长。</p></details></div></article>
 <article><time>2010.09 — 2017.06</time><div><h3>大连理工大学</h3><small>软件工程 · 全日制 · 大连</small></div><p>硕士　2014.06 — 2017.06<br>本科　2010.09 — 2014.06</p></article>
 </section>
@@ -57,13 +75,11 @@
 <h3>从工具走向工贸协作</h3><p>工贸一体化平台引入了至少 3 家严选工厂参与孵化。傲朔还为工厂和卖家提供外贸拓展、独立站半年陪跑、AI 流量导入，以及驻场梳理和改造业务流程的 FDE 服务。</p>
 <a href="https://myfurniai.com/" target="_blank" rel="noopener">傲朔科技官网 ↗</a><a href="https://id.myfurniai.com/" target="_blank" rel="noopener">工业设计 ↗</a><a href="https://aigc.myfurniai.com/" target="_blank" rel="noopener">电商套图 ↗</a></div></div>
 <div class="paper" id="live" aria-labelledby="l-title"><div class="bar" hidden><small>02 / 字节跳动 · TikTok LIVE</small><button aria-label="关闭">×</button></div><div class="case">
-<h2 id="l-title">拆解全球直播的收入与成本</h2>
-<p>直播间的两件日常小事，送礼和连麦，分别对应收入和成本。我和团队把这些行为与付费、资源消耗关联起来，用实验验证策略是否有效。</p>
-<h3>送礼体验怎样影响收入？</h3><p>我建立了送礼体验指标体系，量化体验与每付费用户平均收入（ARPPU）的关系。通过识别异常、追查原因，我发起并推动了 2022 年营收缺陷治理专项，<b>累计收益超过 1,000 万美元</b>。再按用户画像分层，设计差异化充值和送礼策略，通过实验评估对 ARPPU 的影响。</p>
-<h3>一场连麦花了多少钱？</h3><p>2025 年上半年，我负责全球直播成本数据基建与治理项目。把用户、主播、直播间与服务、带宽、内容分发关联起来，沿技术服务链路追溯到数据中心账单，按业务行为核算成本。</p>
-<p>从预算编制、执行监控到结算，团队对异常支出逐项归因，再用实验验证优化收益。<b>单位成本年化下降 10%</b>。经过三年持续优化，单位成本与抖音直播持平，连麦成本竞争力达到行业第一。</p>
-<h3>分析师如何更快交付实验结论？</h3><p>2025 年上半年，我负责数据分析 Agent 的实验自动化模块。先把指标定义整理为知识库，再用 LangChain 编排分析流程，在上线决策前保留人工复核。系统服务 50 多位分析师，每周可视化交付量提升 25%，报告产出效率提升 15%。</p>
-<p>面向运营团队，我还搭建了问答 Agent，支持业务数据查询、运营知识问答和用户反馈处理。</p></div></div>
+<h2 id="l-title">全球直播成本治理</h2>
+<p>2025 年上半年，我在新加坡负责 TikTok LIVE 全球直播成本数据基建与治理项目。要解释一场连麦花了多少钱，首先得把直播间里的行为与数据中心的账单对起来。</p>
+<h3>怎样把资源消耗归到业务上？</h3><p>我把用户、主播、直播间与服务、带宽、内容分发关联起来。发现开销异常时，团队可以沿着服务链路追查，是业务量增加，还是每小时连麦消耗了更多资源。</p>
+<h3>怎样判断优化是否有效？</h3><p>从预算编制、执行监控到结算，团队对异常支出逐项归因，再用实验验证优化收益。<b>单位成本年化下降 10%</b>。经过三年持续优化，单位成本与抖音直播持平，连麦成本竞争力达到行业第一。</p>
+</div></div>
 <div class="paper" id="search" aria-labelledby="s-title"><div class="bar" hidden><small>03 / 百度搜索 · UBS</small><button aria-label="关闭">×</button></div><div class="case">
 <h2 id="s-title">为小说频道找到第一批读者</h2><p>小说频道刚上线时，站内还没有足够的阅读记录。我们能从用户已有的搜索行为中，找出可能愿意读小说的人吗？</p>
 <h3>从搜索信号中挖掘兴趣</h3><p>在大搜实时计算和垂类数据仓库的基础上，我将用户、活动和内容数据联系起来，利用搜索行为识别有阅读兴趣的用户。</p>
@@ -89,8 +105,8 @@ cards.forEach(b=>{
  if(openCard===b)return closeCase(true);
  closeCase(false);openCard=b;
  b.setAttribute('aria-expanded','true');b.querySelector('.more').textContent='收起项目 ↑';
- const id=b.dataset.case,source=document.getElementById(id);
- b.after(panel);panel.innerHTML='<div class="inlineHead"><a href="'+id+'.html">查看各阶段产物 ↗</a><button>收起 ↑</button></div>'+source.querySelector('.case').outerHTML+'<div class="inlineHead"><a href="'+id+'.html">进入项目详情 ↗</a><button>收起 ↑</button></div>';
+ const id=b.dataset.case,source=document.getElementById(id),dest=id==='live'?'cost':id;
+ b.after(panel);panel.innerHTML='<div class="inlineHead"><a href="'+dest+'.html">查看项目详情 ↗</a><button>收起 ↑</button></div>'+source.querySelector('.case').outerHTML+'<div class="inlineHead"><a href="'+dest+'.html">进入项目详情 ↗</a><button>收起 ↑</button></div>';
  panel.querySelector('h2').removeAttribute('id');
  panel.querySelectorAll('button').forEach(btn=>btn.onclick=()=>closeCase(true));
  panel.hidden=false;panel.tabIndex=-1;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});
@@ -110,75 +126,33 @@ bars=box(-82,0,-30,164,65,60);
 for(let i=0;i<3;i++)bars+=box(-81+i*55,4,31,51,57,4);
 bars+=box(-84,86,-32,168,5,64)+box(-82,-19,25,6,18,6)+box(74,-19,25,6,18,6)+box(74,-19,-30,6,18,6);
 art('cad','#ffe5d6','<path d="M0 72l360 139M0 148L360 9M78 53v116M278 62v110M20 105l300 116" stroke="#df8055" stroke-dasharray="4 4" fill="none"/><g stroke="#9e3614" stroke-linejoin="round">'+bars+'</g>');
-const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),points=[];
-let angle=-.64,mode=0,start=null;
-function cushion(x,y,z,w,h,d,t=0,leg=false){
- const n=leg?320:4200;
- for(let i=0;i<n;i++){
- let a=i*2.399963,b=Math.acos(1-2*(i+.5)/n),f=v=>Math.sign(v)*pow(abs(v),leg?.85:.43);
- let u=f(sin(b)*cos(a)),v=f(cos(b)),q=f(sin(b)*sin(a));
- points.push([x+w*u,y+h*v,z+d*q+t*v,leg?'#292922':(q>.65?'#ec4c0e':u>.6?'#bc340a':'#fa6d23')]);
- }}
-cushion(0,11,6,133,29,112);
-cushion(0,-68,-88,138,93,32,22);
-for(let s of [-1,1]){
- cushion(s*119,-22,5,23,54,112,5);
- for(let k of [-1,1]) cushion(108*s,91,82*k,7,56,7,12*k,true)
-}
-function draw(){
- const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio,2));if(cv.width!==w){cv.width=w;cv.height=Math.round(w/1.23)}else ctx.clearRect(-285,-235,570,470);ctx.setTransform(w/560,0,0,w/560,w/2,w/2.46);
- function project(x,y,z){let depth=z*cos(angle)-x*sin(angle);return [x*cos(angle)+z*sin(angle),y*.93+depth*.36,depth*.93-y*.36]}
- ctx.lineWidth=.7;
- for(let i=-240;i<=240;i+=30){
- for(let j=-210;j<=210;j+=30) {ctx.fillStyle='#d9d9d1';ctx.fillRect(i,j,1.6,1.6)}}
- if(mode===0){
- let shadow=ctx.createRadialGradient(0,0,0,0,0,170);shadow.addColorStop(0,'#64462527');shadow.addColorStop(1,'#64462500');ctx.save();ctx.translate(0,143);ctx.scale(1.13,.32);ctx.fillStyle=shadow;ctx.fillRect(-175,-175,350,350);ctx.restore();
- const cloud=points.map(([x,y,z,c])=>[...project(x,y,z),c]).sort((a,b)=>a[2]-b[2]);
- for(let [x,y,d,c] of cloud){ctx.fillStyle=c;ctx.globalAlpha=Math.min(1,.72+d/420);let r=1.33+d/510;ctx.beginPath();ctx.arc(x,y,r,0,PI*2);ctx.fill()}ctx.globalAlpha=1;
- }else if(mode===1){
- for(let i=0;i<68;i++){
- ctx.beginPath();ctx.strokeStyle=i<34?'#007b86':'#ef4765';
- for(let j=-210;j<=210;j+=3){let [x,y]=project(j,90*sin(j/55+i*.038)*cos(j/135),4*i-136);ctx.lineTo(x,y)}ctx.stroke()}
- }else{
- for(let i=0;i<440;i++){let a=i*2.4,b=Math.acos(1-i/220),[x,y,d]=project(174*cos(a)*sin(b),174*cos(b),174*sin(a)*sin(b));ctx.globalAlpha=.55+d/400;ctx.fillStyle='#224edb';ctx.beginPath();ctx.arc(x,y,3+d/110,0,2*PI);ctx.fill();ctx.strokeStyle='#3057de69';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x*.35,y*.35);ctx.stroke()}ctx.globalAlpha=1;
- }}
-const banner=$('caption'),pause=$('pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),figure=cv.closest("figure");
-let playing=!reduce.matches,visible=false,timer,elapsed=0,last=0,drag=0;
-function updateMode(){
- const name=['傲朔科技','字节跳动 · TikTok LIVE','百度搜索'][mode];
- $('byline').textContent='0'+(mode+1)+' / 03 · '+name;
- $('topic').textContent=cards[mode].querySelector('h3').textContent;
- document.querySelectorAll('.direct a').forEach((a,i)=>a.classList.toggle('current',i===mode));
- banner.href=cards[mode].dataset.case+'.html';
- cv.setAttribute('aria-label',name+'，拖动旋转，点击查看项目');
-}
+const banner=$('caption'),pause=$('pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),figure=banner.closest('figure'),visual=banner.querySelector('.brand');
+let mode=0,playing=!reduce.matches,visible=false,timer,start=null,drag=0;
 function show(dir){
- mode=(mode+dir+3)%3;angle=-.64;elapsed=0;updateMode();draw();
- if(!reduce.matches)cv.animate([{opacity:.15,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:440})
-}
-function tick(){
- const now=performance.now(),dt=Math.min(now-last,180);last=now;
- elapsed+=dt;
- if(elapsed>=8500)show(1);
- else{angle+=.0022*dt/16*cos(elapsed/1450);draw()}
- timer=setTimeout(tick,70);
+ mode=(mode+dir+3)%3;
+ $('byline').textContent='0'+(mode+1)+' / 03 · '+['傲朔科技','字节跳动 · TikTok LIVE','手机百度 · 小说频道'][mode];
+ $('topic').textContent=mode===1?'从音视频体验到 TikTok LIVE':cards[mode].querySelector('h3').textContent;
+ document.querySelectorAll('.direct a').forEach((a,i)=>a.classList.toggle('current',i===mode));
+ document.querySelectorAll('.slide').forEach((a,i)=>a.classList.toggle('active',i===mode));
+ banner.querySelector('.cta').textContent=mode===1?'职业经历 ↗':'查看项目 ↗';banner.href=cards[mode].dataset.case+'.html';
+ refresh()
 }
 function refresh(){
- clearTimeout(timer);last=performance.now();
+ clearTimeout(timer);
  pause.textContent=playing?'Ⅱ':'▶';
  pause.setAttribute('aria-label',playing?'暂停轮播':'播放轮播');
- if(playing&&visible&&!document.hidden&&start===null&&!(matchMedia('(hover:hover)').matches&&banner.matches(':hover'))&&document.activeElement!==banner)timer=setTimeout(tick,70)
+ if(playing&&visible&&!document.hidden&&start===null&&!(matchMedia('(hover:hover)').matches&&banner.matches(':hover'))&&document.activeElement!==banner)timer=setTimeout(()=>show(1),6500)
 }
 pause.onclick=()=>{playing=!playing;refresh()};
 reduce.onchange=()=>{playing=!reduce.matches;refresh()};
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(figure);
 document.addEventListener('visibilitychange',refresh);
 banner.onmouseenter=banner.onmouseleave=refresh;
-banner.onfocus=()=>queueMicrotask(refresh);
-banner.onblur=()=>queueMicrotask(refresh);
-cv.onpointerdown=e=>{if(e.button!==0)return;drag=0;start=e.clientX;cv.setPointerCapture(e.pointerId);refresh()};
-cv.onpointermove=e=>{if(start!==null){drag+=abs(e.clientX-start);angle+=(e.clientX-start)*.011;start=e.clientX;draw()}};
-cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>{start=null;refresh()};
-banner.onclick=e=>{if(e.target===cv&&drag>=6)e.preventDefault();drag=0};
-updateMode();refresh();new ResizeObserver(draw).observe(cv);draw();
+banner.onfocus=banner.onblur=()=>queueMicrotask(refresh);
+visual.onpointerdown=e=>{if(e.button!==0)return;drag=0;start=e.clientX;visual.setPointerCapture(e.pointerId);refresh()};
+visual.onpointermove=e=>{if(start!==null)drag=e.clientX-start};
+visual.onpointerup=e=>{if(start===null)return;start=null;if(Math.abs(drag)>35)show(drag<0?1:-1);refresh()};
+visual.onpointercancel=()=>{start=null;drag=0;refresh()};
+banner.onclick=e=>{if(e.detail&&visual.contains(e.target)&&Math.abs(drag)>6)e.preventDefault();drag=0};
+show(0)
 </script></body></html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全球直播成本治理 · 杨贺林</title>
+<meta name="description" content="一场连麦到底花了多少钱？我和团队把直播间的业务行为、技术服务与数据中心的账单关联起来，找到成本变化的原因，再通过实验评估优化收益。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ed5022'/%3E%3Cpath d='M10 9v22M29 9L17 20l12 11' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:35px}
+body{background:#fafaf7;color:#1c1c1a;font:16px/1.8 Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;--line:#dcdcd6}
+main,header,footer{width:min(1090px,89%);margin:auto}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible,.active{color:var(--tone)}
+header,.logo,nav,.next,footer,.resource{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.7px;gap:11px}.logo svg{width:34px}nav{gap:30px;font-size:14px}
+h1,h2,h3,p,dl,dd{margin:0}
+small,.idx{font:13px/1.5 monospace;letter-spacing:.04em;color:var(--tone)}
+.hero{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:6%;padding:65px 0 50px}
+h1{font-size:clamp(34px,3.55vw,51px);line-height:1.25;letter-spacing:-.055em;margin:17px 0}
+p,dd{color:#555550}
+.art svg{display:block;width:100%;border-radius:16px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:27px 0}
+.metrics div{padding-left:15%;border-left:1px solid var(--line)}
+.metrics div:first-child{padding:0;border:none}
+strong{display:block;font-size:35px;line-height:1.3;letter-spacing:-1.2px}
+.metrics span{color:#676762;font-size:14px}
+.body{display:grid;grid-template-columns:27% 1fr;gap:5%;padding:60px 0 0}
+aside{align-self:start;position:sticky;top:38px}
+aside b{font-size:19px}aside a{display:block;font-size:14px;margin-top:16px}aside a span{font:12px monospace;margin-right:13px}
+section{margin:0 0 52px;border-bottom:1px solid var(--line);padding-bottom:48px}
+h2{font-size:29px;margin:7px 0;line-height:1.4;letter-spacing:-.04em}
+dl{margin-top:24px;border-radius:12px;background:var(--wash);padding:4px 26px}
+dl div{display:grid;grid-template-columns:30% 1fr;gap:4%;font-size:15px;padding:20px 0}
+dl div+div{border-top:1px solid #0001}dt{font-weight:bold}
+.resource{flex-wrap:wrap;gap:14px;font-size:15px;margin-top:22px;color:var(--tone)}
+.next{background:var(--wash);padding:26px 30px;border-radius:14px;font-size:22px;font-weight:600}.next span{font-size:30px;color:var(--tone)}.next small{display:block}
+footer{font-size:14px;padding:35px 0 50px}
+@media(max-width:800px){.hero{display:block;padding:40px 0 26px}.art{margin-top:26px}.art svg{max-height:270px}.body{display:block;padding-top:32px}aside{position:static;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--line)}aside a{margin-top:10px}nav{gap:15px}nav a:last-child{display:none}.logo{font-size:17px;gap:5px}.logo svg{width:27px}header{height:70px}small{font-size:11px}.metrics{padding:19px 0}.metrics div{padding-left:9%}.metrics div:first-child{padding-right:4px}strong{font-size:clamp(16px,5vw,26px);letter-spacing:-.6px}.metrics span{font-size:12px;display:block;line-height:1.6;margin-top:6px}h2{font-size:25px}dl{padding:1px 20px}dl div{display:block}dd{margin-top:5px}section{margin-bottom:36px;padding-bottom:34px}.next{font-size:17px;padding:20px}.next span{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{aside,nav,footer,.next{display:none}.body{display:block}section{break-inside:avoid}dl div{padding:8px 0}}
+h1,h2{text-wrap:balance} @media(max-width:480px){h1{font-size:clamp(28px,7.9vw,34px)}}
+section, .body>div{min-width:0}
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden;font-size:14px;box-shadow:0 6px 20px #31251904}
+.lab header{height:auto;padding:18px 23px;width:100%;gap:12px;background:linear-gradient(110deg,var(--wash),#fff)}
+.lab h3{font-size:18px;line-height:1.5}
+.lab small{white-space:nowrap;font:12px Arial;color:var(--tone);border:1px solid currentColor;padding:5px 9px;border-radius:20px}
+.flow,.params,.output,.note{margin:20px 24px}
+.flow{display:flex;gap:24px}
+.flow div{position:relative;flex:1;text-align:center;background:#f6f6f3;border-radius:8px;padding:9px 3px;font-size:13px}
+.flow div:last-child{background:var(--wash);color:var(--tone);font-weight:bold}
+.flow div+div:before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-20px;color:#86867d}
+.params,.choose,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.params{border-top:1px solid #ecece8;padding-top:18px}
+.choose{gap:6px}
+.lab button{background:white;border:1px solid var(--line);padding:7px 14px;font:inherit;font-size:13px;border-radius:20px;cursor:pointer;color:inherit}
+.lab button:hover{border-color:var(--tone)}
+.lab button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#fff}
+.slider{flex:1;min-width:190px;font-size:13px;gap:8px}
+.slider input{flex:1;min-width:52px;width:80px;accent-color:var(--tone);cursor:ew-resize}
+.slider output{color:var(--tone);font-weight:bold;font-variant-numeric:tabular-nums}
+.note{background:#f7f7f4;padding:12px 16px;border-left:3px solid var(--tone);color:#44443f;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stats div{padding:12px 15px;background:var(--wash);border-radius:9px;font-size:13px}
+.stats b{display:block;font-size:23px;letter-spacing:-.6px;color:var(--tone);font-variant-numeric:tabular-nums;line-height:1.4}
+.row{display:grid;grid-template-columns:105px 1fr 76px;align-items:center;gap:12px;font-size:13px;margin:10px 0}
+.row i{height:13px;background:#f0f0ec;border-radius:3px;overflow:hidden}
+.row em{display:block;height:100%;background:var(--tone);border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.lab svg{display:block;width:100%;height:auto}
+.lab table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:8px;border-bottom:1px solid #e9e9e5}
+.lab th{background:#f6f6f3;color:#595955}
+.lab .hot{color:var(--tone);font-weight:700;background:var(--wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.drawing{background:radial-gradient(#0001 .8px,transparent .9px) 0 0/12px 12px,#fafaf8;border-radius:10px}
+.report{padding:14px 18px;border:1px dashed #c9c9c2;border-radius:8px}
+.report b{color:var(--tone)}
+.lab h4{margin:10px 0 6px;font-size:14px}
+.lab+dl{background:none;padding:0;margin-top:12px}
+.lab+dl div{padding:14px 0}
+aside .guide{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@media(max-width:620px){
+.lab header{padding:14px}.lab h3{font-size:16px}.lab small{font-size:11px;padding:4px 7px}
+.flow,.params,.output,.note{margin:15px 13px}.flow{gap:16px}.flow div{font-size:12px;display:grid;align-items:center;line-height:1.5}.flow div+div:before{left:-14px}
+.lab button{padding:6px 9px;font-size:12px}.lab th,.lab td{padding:6px 3px;font-size:12px}
+.stats{gap:5px}.stats div{padding:9px 5px;font-size:11px}.stats b{font-size:clamp(14px,4.3vw,20px)}
+.row{grid-template-columns:77px 1fr 59px;gap:6px;font-size:12px}.split{grid-template-columns:1fr;gap:10px}
+.slider{min-width:100%}.note{padding:10px}.lab .report{font-size:13px}
+}
+@media print{.lab{break-inside:avoid}.lab *{print-color-adjust:exact}section{break-inside:auto}}
+.brand{aspect-ratio:1.54;display:grid;position:relative;overflow:hidden;border-radius:20px;isolation:isolate;container-type:inline-size;touch-action:pan-y;user-select:none}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s;pointer-events:none}
+.slide.active{opacity:1}
+.slide img{display:block;pointer-events:none}
+.as{background:linear-gradient(135deg,#f2efff,#e3ddff);color:#261a47;font-size:7.3cqw;letter-spacing:-.04em;font-weight:700;gap:3cqw}
+.as img{width:15%}
+.as:before{content:"";position:absolute;inset:0;background:linear-gradient(#6442c318 1px,transparent 1px),linear-gradient(90deg,#6442c318 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(135deg,black,transparent 42%,transparent 55%,black)}
+.as:after,.bd:after{position:absolute;content:"";width:76%;aspect-ratio:1;border:1px solid #6952cd1c;border-radius:50%;box-shadow:0 0 0 6cqw #7156db06,0 0 0 13cqw #7156db06}
+.tt{background:radial-gradient(ellipse at 5% 120%,#10a7a655,transparent 52%),radial-gradient(ellipse at 100% -25%,#ec185458,transparent 49%),#101016}
+.tt img{width:58%;margin-left:-4%}
+.tt b{font:800 4.8cqw/1 Arial;color:white;background:#f22555;border-radius:1.1cqw;padding:1.25cqw 1.6cqw;letter-spacing:.04em}
+.bd{background:linear-gradient(145deg,#e3edff,#f5faff 60%,#d9e6ff);gap:4cqw}
+.bd img{width:37%}.bd b{display:flex;align-items:center;gap:1.5cqw;font-size:5cqw;color:#205abe;border-left:1px solid #aebede;padding-left:4cqw;line-height:1.9}
+.bd svg{width:8cqw}.bd:after{width:90%;border-color:#3779ee1a}
+
+.art .brand{display:grid;position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1.62}
+.art .tt{opacity:1}
+.cross{display:block;margin-top:20px;color:var(--tone);font-weight:600;font-size:15px}
+aside a.cross{border-top:1px solid var(--line);padding-top:17px}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:34px;border-top:1px solid var(--line);padding:28px 0}
+.timeline b{display:block;font-size:19px;margin:5px 0}.timeline p{font-size:15px}
+@media(max-width:640px){.timeline{grid-template-columns:1fr;gap:20px}}
+</style></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
+<header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="index.html#work">← 全部项目</a><a href="live.html">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
+<main><div class="hero"><div><small>精选项目 / TikTok LIVE　·　2025.01 — 2025.06</small><h1>全球直播成本治理</h1><p>一场连麦到底花了多少钱？我和团队把直播间的业务行为、技术服务与数据中心的账单关联起来，找到成本变化的原因，再通过实验评估优化收益。</p><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a></div><div class="art"><div class="brand"><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span></div></div></div><div class="metrics"><div><strong>10%</strong><span>单位成本年化降幅</span></div><div><strong>3 年</strong><span>持续优化周期</span></div><div><strong>6 个月</strong><span>集中建设期</span></div></div><div class="body"><aside><b>精选项目</b><a href="#stage-3"><span>01</span>从连麦行为追到资源账单</a><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a><p class="guide">交互演示使用模拟数据。实际成果见经历和项目说明。</p></aside><div><section id="stage-3"><small>CASE STUDY / 01</small><h2>从连麦行为追到资源账单</h2><p>在持续三年的优化工作中，我于 2025 年上半年负责成本数据基建与治理项目，把一场连麦关联到数据中心的账单。</p><dl><div><dt>资源归因模型</dt><dd>将用户、主播、直播间三个业务维度与服务、带宽、内容分发三个资源维度关联，定位开销来源。</dd></div><div><dt>预算与结算体系</dt><dd>贯通预算编制、执行监控和成本结算。发现异常后，沿服务链路追查消耗并提出优化方案。</dd></div><div><dt>策略验证与成本评估</dt><dd>用实验核算节省的费用。单位成本年化下降 10%，三年后与抖音直播持平，连麦成本竞争力达到行业第一。</dd></div></dl></section></div></div><a class="next" href="search.html"><div><small>下一个项目 / 百度搜索</small>为小说频道找到第一批读者</div><span>→</span></a></main>
+<footer><a href="index.html#work">← 返回首页项目区</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const stages=[...document.querySelectorAll('section')],links=document.querySelectorAll('aside a[href^="#"]');
+function highlight(){
+const current=stages.filter(s=>s.getBoundingClientRect().top<innerHeight*.35).length-1;
+links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)))
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+
+const digits=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+const bars=(rows,limit=Math.max(...rows.map(r=>r[1])))=>rows.map(([name,v,label,opacity=1])=>`<div class="row"><span>${name}</span><i><em style="width:${Math.min(100,100*v/(limit||1))}%;opacity:${opacity}"></em></i><b>${label??digits(v)}</b></div>`).join('');
+function table(head,rows,highlight=-1){
+return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight===i?'hot':'')+'">'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const split=(a,b)=>'<div class="split"><div>'+a+'</div><div>'+b+'</div></div>';
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const report=(a,b)=>`<div class="report"><b>${a}</b><p>${b}</p></div>`;
+const choice=(name,...opts)=>({name,opts,value:0});
+const slider=(name,value,min,max,unit,step=1)=>({name,value,min,max,unit,step});
+function demo(n,title,flow,controls,render){
+ const el=document.createElement('div');el.className='lab';
+ const panel=stages[n-1];panel.querySelector('dl').before(el);
+ el.innerHTML=`<header><h3>${title}</h3><small>模拟数据</small></header><div class="flow">${flow.map(x=>'<div>'+x+'</div>').join('')}</div><div class="params"></div><div class="output"></div><p class="note" aria-live="polite"></p>`;
+ const update=()=>{
+ const [html,note]=render(...controls.map(c=>c.value));
+ el.querySelector('.output').innerHTML=html;
+ el.querySelector('.note').textContent=note
+ };
+ controls.forEach(c=>{
+ const group=document.createElement(c.opts?'div':'label');
+ el.querySelector('.params').append(group);
+ if(c.opts){
+ group.className='choose';group.setAttribute('role','group');group.setAttribute('aria-label',c.name);
+ c.opts.forEach((opt,i)=>{
+ const b=document.createElement('button');b.textContent=opt;b.setAttribute('aria-pressed',i===c.value);
+ b.onclick=()=>{c.value=i;[...group.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));update()};
+ group.append(b)
+ })
+ }else{
+ group.className='slider';group.innerHTML=`${c.name}<input aria-label="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><output>${c.value}${c.unit}</output>`;
+ group.querySelector('input').oninput=e=>{c.value=+e.target.value;group.querySelector('output').textContent=c.value+c.unit;update()}
+ }
+ });
+ update()
+}
+
+demo(1,'一次连麦的成本归因',['连麦时长','带宽用量','资源账单','单位成本'],[slider('连麦时长',2000,100,5000,' 小时',100),slider('码率降幅',20,0,50,'%')],(h,r)=>{
+const gb=h*2*3600/8000,net=gb*.08,cdn=gb*.03,service=h*.04,k=1-r/100,a=net+cdn+service,b=(net+cdn)*k+service;
+return [stats([digits(gb*k)+' GB','优化后流量'],['$'+digits(a-b),'节省费用'],[(100*(1-b/a)).toFixed(1)+'%','单位成本降幅'])+bars([['优化前总额',a,'$'+digits(a),.4],['优化后总额',b,'$'+digits(b)]])+table(['资源','计费假设','优化前','优化后'],[['带宽','$0.08/GB',digits(net),digits(net*k)],['内容分发','$0.03/GB',digits(cdn),digits(cdn*k)],['计算服务','$0.04/h',digits(service),digits(service)]]),`以单路 2 Mbps 为基准，降低码率只影响流量费用。每小时成本从 $${(a/h).toFixed(3)} 降至 $${(b/h).toFixed(3)}。实际决策还要验证清晰度和卡顿。`]});
+</script></body></html>
