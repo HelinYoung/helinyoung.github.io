@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开播帧率从 18 到 24+ · TikTok LIVE · 杨贺林</title>
+<meta name="description" content="作为 TikTok LIVE 开播帧率项目的数据负责人，我从主播反映的卡顿入手，沿相机、特效、编码和推流排查瓶颈，推动开播时长提升 15%。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ed5022'/%3E%3Cpath d='M10 9v22M29 9L17 20l12 11' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:35px}
+body{background:#fafaf7;color:#1c1c1a;font:16px/1.8 Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;--line:#dcdcd6}
+main,header,footer{width:min(1090px,89%);margin:auto}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible,.active{color:var(--tone)}
+header,.logo,nav,.next,footer,.resource{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.7px;gap:11px}.logo svg{width:34px}nav{gap:30px;font-size:14px}
+h1,h2,h3,p,dl,dd{margin:0}
+small,.idx{font:13px/1.5 monospace;letter-spacing:.04em;color:var(--tone)}
+.hero{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:6%;padding:65px 0 50px}
+h1{font-size:clamp(34px,3.55vw,51px);line-height:1.25;letter-spacing:-.055em;margin:17px 0}
+p,dd{color:#555550}
+.art svg{display:block;width:100%;border-radius:16px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:27px 0}
+.metrics div{padding-left:15%;border-left:1px solid var(--line)}
+.metrics div:first-child{padding:0;border:none}
+strong{display:block;font-size:35px;line-height:1.3;letter-spacing:-1.2px}
+.metrics span{color:#676762;font-size:14px}
+.body{display:grid;grid-template-columns:27% 1fr;gap:5%;padding:60px 0 0}
+aside{align-self:start;position:sticky;top:38px}
+aside b{font-size:19px}aside a{display:block;font-size:14px;margin-top:16px}aside a span{font:12px monospace;margin-right:13px}
+section{margin:0 0 52px;border-bottom:1px solid var(--line);padding-bottom:48px}
+h2{font-size:29px;margin:7px 0;line-height:1.4;letter-spacing:-.04em}
+dl{margin-top:24px;border-radius:12px;background:var(--wash);padding:4px 26px}
+dl div{display:grid;grid-template-columns:30% 1fr;gap:4%;font-size:15px;padding:20px 0}
+dl div+div{border-top:1px solid #0001}dt{font-weight:bold}
+.resource{flex-wrap:wrap;gap:14px;font-size:15px;margin-top:22px;color:var(--tone)}
+.next{background:var(--wash);padding:26px 30px;border-radius:14px;font-size:22px;font-weight:600}.next span{font-size:30px;color:var(--tone)}.next small{display:block}
+footer{font-size:14px;padding:35px 0 50px}
+@media(max-width:800px){.hero{display:block;padding:40px 0 26px}.art{margin-top:26px}.art svg{max-height:270px}.body{display:block;padding-top:32px}aside{position:static;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--line)}aside a{margin-top:10px}nav{gap:15px}nav a:last-child{display:none}.logo{font-size:17px;gap:5px}.logo svg{width:27px}header{height:70px}small{font-size:11px}.metrics{padding:19px 0}.metrics div{padding-left:9%}.metrics div:first-child{padding-right:4px}strong{font-size:clamp(16px,5vw,26px);letter-spacing:-.6px}.metrics span{font-size:12px;display:block;line-height:1.6;margin-top:6px}h2{font-size:25px}dl{padding:1px 20px}dl div{display:block}dd{margin-top:5px}section{margin-bottom:36px;padding-bottom:34px}.next{font-size:17px;padding:20px}.next span{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{aside,nav,footer,.next{display:none}.body{display:block}section{break-inside:avoid}dl div{padding:8px 0}}
+h1,h2{text-wrap:balance} @media(max-width:480px){h1{font-size:clamp(28px,7.9vw,34px)}}
+section, .body>div{min-width:0}
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden;font-size:14px;box-shadow:0 6px 20px #31251904}
+.lab header{height:auto;padding:18px 23px;width:100%;gap:12px;background:linear-gradient(110deg,var(--wash),#fff)}
+.lab h3{font-size:18px;line-height:1.5}
+.lab small{white-space:nowrap;font:12px Arial;color:var(--tone);border:1px solid currentColor;padding:5px 9px;border-radius:20px}
+.flow,.params,.output,.note{margin:20px 24px}
+.flow{display:flex;gap:24px}
+.flow div{position:relative;flex:1;text-align:center;background:#f6f6f3;border-radius:8px;padding:9px 3px;font-size:13px}
+.flow div:last-child{background:var(--wash);color:var(--tone);font-weight:bold}
+.flow div+div:before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-20px;color:#86867d}
+.params,.choose,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.params{border-top:1px solid #ecece8;padding-top:18px}
+.choose{gap:6px}
+.lab button{background:white;border:1px solid var(--line);padding:7px 14px;font:inherit;font-size:13px;border-radius:20px;cursor:pointer;color:inherit}
+.lab button:hover{border-color:var(--tone)}
+.lab button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#fff}
+.slider{flex:1;min-width:190px;font-size:13px;gap:8px}
+.slider input{flex:1;min-width:52px;width:80px;accent-color:var(--tone);cursor:ew-resize}
+.slider output{color:var(--tone);font-weight:bold;font-variant-numeric:tabular-nums}
+.note{background:#f7f7f4;padding:12px 16px;border-left:3px solid var(--tone);color:#44443f;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stats div{padding:12px 15px;background:var(--wash);border-radius:9px;font-size:13px}
+.stats b{display:block;font-size:23px;letter-spacing:-.6px;color:var(--tone);font-variant-numeric:tabular-nums;line-height:1.4}
+.row{display:grid;grid-template-columns:105px 1fr 76px;align-items:center;gap:12px;font-size:13px;margin:10px 0}
+.row i{height:13px;background:#f0f0ec;border-radius:3px;overflow:hidden}
+.row em{display:block;height:100%;background:var(--tone);border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.lab svg{display:block;width:100%;height:auto}
+.lab table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:8px;border-bottom:1px solid #e9e9e5}
+.lab th{background:#f6f6f3;color:#595955}
+.lab .hot{color:var(--tone);font-weight:700;background:var(--wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.drawing{background:radial-gradient(#0001 .8px,transparent .9px) 0 0/12px 12px,#fafaf8;border-radius:10px}
+.report{padding:14px 18px;border:1px dashed #c9c9c2;border-radius:8px}
+.report b{color:var(--tone)}
+.lab h4{margin:10px 0 6px;font-size:14px}
+.lab+dl{background:none;padding:0;margin-top:12px}
+.lab+dl div{padding:14px 0}
+aside .guide{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@media(max-width:620px){
+.lab header{padding:14px}.lab h3{font-size:16px}.lab small{font-size:11px;padding:4px 7px}
+.flow,.params,.output,.note{margin:15px 13px}.flow{gap:16px}.flow div{font-size:12px;display:grid;align-items:center;line-height:1.5}.flow div+div:before{left:-14px}
+.lab button{padding:6px 9px;font-size:12px}.lab th,.lab td{padding:6px 3px;font-size:12px}
+.stats{gap:5px}.stats div{padding:9px 5px;font-size:11px}.stats b{font-size:clamp(14px,4.3vw,20px)}
+.row{grid-template-columns:77px 1fr 59px;gap:6px;font-size:12px}.split{grid-template-columns:1fr;gap:10px}
+.slider{min-width:100%}.note{padding:10px}.lab .report{font-size:13px}
+}
+@media print{.lab{break-inside:avoid}.lab *{print-color-adjust:exact}section{break-inside:auto}}
+.brand{aspect-ratio:1.54;display:grid;position:relative;overflow:hidden;border-radius:20px;isolation:isolate;container-type:inline-size;touch-action:pan-y;user-select:none}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s;pointer-events:none}
+.slide.active{opacity:1}
+.slide img{display:block;pointer-events:none}
+.as{background:linear-gradient(135deg,#f2efff,#e3ddff);color:#261a47;font-size:7.3cqw;letter-spacing:-.04em;font-weight:700;gap:3cqw}
+.as img{width:15%}
+.as:before{content:"";position:absolute;inset:0;background:linear-gradient(#6442c318 1px,transparent 1px),linear-gradient(90deg,#6442c318 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(135deg,black,transparent 42%,transparent 55%,black)}
+.as:after,.bd:after{position:absolute;content:"";width:76%;aspect-ratio:1;border:1px solid #6952cd1c;border-radius:50%;box-shadow:0 0 0 6cqw #7156db06,0 0 0 13cqw #7156db06}
+.tt{background:radial-gradient(ellipse at 5% 120%,#10a7a655,transparent 52%),radial-gradient(ellipse at 100% -25%,#ec185458,transparent 49%),#101016}
+.tt img{width:58%;margin-left:-4%}
+.tt b{font:800 4.8cqw/1 Arial;color:white;background:#f22555;border-radius:1.1cqw;padding:1.25cqw 1.6cqw;letter-spacing:.04em}
+.bd{background:linear-gradient(145deg,#e3edff,#f5faff 60%,#d9e6ff);gap:4cqw}
+.bd img{width:37%}.bd b{display:flex;align-items:center;gap:1.5cqw;font-size:5cqw;color:#205abe;border-left:1px solid #aebede;padding-left:4cqw;line-height:1.9}
+.bd svg{width:8cqw}.bd:after{width:90%;border-color:#3779ee1a}
+
+.art .brand{display:grid;position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1.62}
+.art .tt{opacity:1}
+.cross{display:block;margin-top:20px;color:var(--tone);font-weight:600;font-size:15px}
+aside a.cross{border-top:1px solid var(--line);padding-top:17px}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:34px;border-top:1px solid var(--line);padding:28px 0}
+.timeline b{display:block;font-size:19px;margin:5px 0}.timeline p{font-size:15px}
+@media(max-width:640px){.timeline{grid-template-columns:1fr;gap:20px}}
+
+body>header{position:relative;z-index:5}
+.project-nav{position:relative;--highlight:var(--accent,var(--tone))}
+.project-nav button{display:flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;background:none;border:0;padding:7px 0;font:inherit;cursor:pointer}
+.project-nav button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.project-nav button[aria-expanded=true]{color:var(--highlight)}
+.project-nav button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#project-list{position:absolute;top:100%;right:-14px;padding-top:9px;width:310px;max-width:100%}
+@media(min-width:801px){#project-list{max-width:none}}
+#project-list>div{background:#fff;border:1px solid var(--line);box-shadow:0 16px 42px #24241916;border-radius:15px;padding:6px}
+#project-list a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
+#project-list a:hover,#project-list a:focus-visible{color:var(--highlight);background:#f6f6f2}
+#project-list img{width:34px;height:34px;object-fit:contain;border-radius:9px;flex:none}
+#project-list .music{background:#111119;padding:2px;width:40px;height:30px;margin-inline:-3px}
+#project-list small{display:block;font:12px/1.6 Arial,sans-serif;color:#696964;letter-spacing:0}
+#project-list .all{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;margin:3px 6px 0;padding:11px 7px 7px;color:var(--highlight);font-size:13px}
+@media(max-width:800px){.project-nav{position:static}#project-list{top:calc(100% - 7px);right:0}body>header nav{font-size:13px}}
+@media(max-width:480px){body>header nav{font-size:clamp(12px,3.55vw,14px);gap:6px}#project-list{width:100%}body>header .logo{flex-shrink:0}}
+@media print{.project-nav{display:none}}
+#project-list>div{max-height:calc(100dvh - 132px);overflow:auto}#project-list a{padding:9px 12px} #project-list .all{font-size:14px}</style></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
+<header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><div class="project-nav"><button type="button" aria-expanded="false" aria-controls="project-list">精选项目</button><div id="project-list" hidden><div><a href="fps.html"><span style="color:#817b74;font:13px monospace">01</span><span><small>TikTok LIVE</small>开播帧率从 18 到 24+</span></a><a href="aoshuo.html"><span style="color:#817b74;font:13px monospace">02</span><span><small>傲朔科技</small>从设计草图到工厂生产</span></a><a href="cost.html"><span style="color:#817b74;font:13px monospace">03</span><span><small>TikTok LIVE</small>全球直播成本治理</span></a><a href="agent.html"><span style="color:#817b74;font:13px monospace">04</span><span><small>TikTok LIVE</small>数据分析 Agent</span></a><a class="all" href="projects.html">全部项目与专题 · 20<span>→</span></a></div></div></div><a href="live.html">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
+<main><div class="hero"><div><small>精选项目 / TikTok LIVE　·　2023.01 — 2024.12</small><h1>开播帧率从 18 到 24+</h1><p>作为 TikTok LIVE 开播帧率项目的数据负责人，我从主播反映的卡顿入手，沿相机、特效、编码和推流排查瓶颈，推动开播时长提升 15%。</p><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a></div><div class="art"><div class="brand"><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span></div></div></div><div class="metrics"><div><strong>18 fps</strong><span>起点</span></div><div><strong>24+ fps</strong><span>优化后帧率</span></div><div><strong>+15%</strong><span>开播时长</span></div></div><div class="body"><aside><b>项目过程</b><a href="#analysis">01　为什么主播觉得画面卡？</a><a href="#results">02　哪些用户真正变得更流畅？</a><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a><p class="guide">交互演示采用模拟数据，项目实际结果见页首。</p></aside><div><section id="analysis"><small>01 / 发现问题</small><h2>为什么主播觉得画面卡？</h2><p>直播供给成为增长瓶颈时，我用问卷、线下横评和线上数据交叉验证。开播端平均帧率在 18 fps 左右，提升慢，与竞品差距也最大。团队把目标定在每秒 24 帧。</p><dl><div><dt>监控口径</dt><dd>同时观察开播可用性、码率、分辨率、帧率、功耗和发热，避免只看单个画质指标。</dd></div><div><dt>数据补齐</dt><dd>沿相机采集、特效处理、编码和推流补齐数据，把主播感受到的卡顿定位到具体环节。</dd></div></dl></section><section id="results"><small>02 / 推动优化</small><h2>哪些用户真正变得更流畅？</h2><p>我搭建用户状态转移矩阵，观察同一批用户在优化前后的状态变化。既看平均帧率，也看低帧率用户有没有改善。</p><dl><div><dt>推动工程改动</dt><dd>推动业务代码解耦，该项优化提升 4 帧。特效代码优化提升 3 帧。两项为各自观察的结果，整体项目以最终实测的 24+ fps 为准。</dd></div><div><dt>业务结果</dt><dd>最终开播帧率达到 24 fps 以上，开播时长提升 15%。</dd></div><div><dt>可复用产物</dt><dd>形成特效分析月报和发热归因月报，建立性能敏感标签，积累覆盖全球多种移动设备的曝光参数与运行效率数据。</dd></div></dl></section></div></div><a class="next" href="aoshuo.html"><div><small>下一个项目 / 傲朔科技</small>从设计草图到工厂生产</div><span>→</span></a></main>
+<footer><a href="projects.html">← 全部项目与专题</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const stages=[...document.querySelectorAll('section')],links=document.querySelectorAll('aside a[href^="#"]');
+function highlight(){
+const current=stages.filter(s=>s.getBoundingClientRect().top<innerHeight*.35).length-1;
+links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)))
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+
+const digits=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+const bars=(rows,limit=Math.max(...rows.map(r=>r[1])))=>rows.map(([name,v,label,opacity=1])=>`<div class="row"><span>${name}</span><i><em style="width:${Math.min(100,100*v/(limit||1))}%;opacity:${opacity}"></em></i><b>${label??digits(v)}</b></div>`).join('');
+function table(head,rows,highlight=-1){
+return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight===i?'hot':'')+'">'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const split=(a,b)=>'<div class="split"><div>'+a+'</div><div>'+b+'</div></div>';
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const report=(a,b)=>`<div class="report"><b>${a}</b><p>${b}</p></div>`;
+const choice=(name,...opts)=>({name,opts,value:0});
+const slider=(name,value,min,max,unit,step=1)=>({name,value,min,max,unit,step});
+function demo(n,title,flow,controls,render){
+ const el=document.createElement('div');el.className='lab';
+ const panel=stages[n-1];panel.querySelector('dl').before(el);
+ el.innerHTML=`<header><h3>${title}</h3><small>模拟数据</small></header><div class="flow">${flow.map(x=>'<div>'+x+'</div>').join('')}</div><div class="params"></div><div class="output"></div><p class="note" aria-live="polite"></p>`;
+ const update=()=>{
+ const [html,note]=render(...controls.map(c=>c.value));
+ el.querySelector('.output').innerHTML=html;
+ el.querySelector('.note').textContent=note
+ };
+ controls.forEach(c=>{
+ const group=document.createElement(c.opts?'div':'label');
+ el.querySelector('.params').append(group);
+ if(c.opts){
+ group.className='choose';group.setAttribute('role','group');group.setAttribute('aria-label',c.name);
+ c.opts.forEach((opt,i)=>{
+ const b=document.createElement('button');b.textContent=opt;b.setAttribute('aria-pressed',i===c.value);
+ b.onclick=()=>{c.value=i;[...group.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));update()};
+ group.append(b)
+ })
+ }else{
+ group.className='slider';group.innerHTML=`${c.name}<input aria-label="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><output>${c.value}${c.unit}</output>`;
+ group.querySelector('input').oninput=e=>{c.value=+e.target.value;group.querySelector('output').textContent=c.value+c.unit;update()}
+ }
+ });
+ update()
+}
+
+demo(1,'一秒能处理多少帧？',['相机','特效','编码','推流'],[slider('每帧处理耗时',55,25,80,' ms'),slider('目标帧率',24,18,30,' fps')],(ms,f)=>{
+const cap=1000/ms,budget=1000/f;
+const frames=Array.from({length:40},(_,i)=>'<rect x="'+(i*14+2)+'" y="10" width="10" height="42" rx="2" fill="'+(i<Math.floor(cap)?'#b42b56':'#eeeae8')+'"/>').join('');
+return [stats([cap.toFixed(1),'估算帧率'],[budget.toFixed(1)+' ms','每帧预算'],[Math.max(0,ms-budget).toFixed(1)+' ms','还需缩短'])+svg(565,65,frames+'<path d="M'+f*14+' 2v57" stroke="#151515" stroke-width="2"/>'),'每格表示一帧，黑线表示目标。用 1,000 毫秒除以单帧耗时，演示串行模型的理论值。实际链路还受并发和设备状态影响。']});
+demo(2,'帧率状态转移矩阵',['同批设备','优化前','优化后','按行对比'],[choice('设备样本','全部设备','高负载样本')],i=>{
+const rows=i?[[50,35,15],[12,56,32],[6,15,79]]:[[20,45,35],[5,35,60],[2,8,90]];
+return [table(['前 / 后','低于 18','18–23','24+'],rows.map((r,j)=>[['低于 18','18–23','24+'][j],...r.map(v=>'<span style="display:block;text-align:center;background:rgba(187,30,86,'+v/240+')">'+v+'%</span>')])), '横向读每一行。原来低于 18 fps 的样本中，有 '+rows[0][2]+'% 在模拟优化后达到 24 fps。示例分档与比例仅用于解释方法。']});
+</script><script>
+(()=>{
+ const menu=document.querySelector('.project-nav'),trigger=menu.querySelector('button'),list=menu.querySelector('#project-list'),items=[...list.querySelectorAll('a')];
+ let timer,hovered=false;
+ function setOpen(open,hover=false){
+   clearTimeout(timer);hovered=open&&hover;list.hidden=!open;
+   trigger.setAttribute('aria-expanded',String(open))
+ }
+ trigger.onclick=()=>setOpen(list.hidden||hovered);
+ menu.onpointerenter=e=>{if(e.pointerType==='mouse'&&list.hidden&&matchMedia('(hover:hover)').matches)setOpen(true,true)};
+ menu.onpointerleave=()=>{if(hovered&&!menu.contains(document.activeElement))timer=setTimeout(()=>setOpen(false),160)};
+ menu.onpointerover=()=>clearTimeout(timer);
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))setOpen(false)});
+ document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setOpen(false)});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!list.hidden){setOpen(false);trigger.focus();return}
+   if(!menu.contains(e.target)||!['ArrowDown','ArrowUp'].includes(e.key))return;
+   e.preventDefault();setOpen(true);
+   const i=items.indexOf(e.target),d=e.key==='ArrowDown'?1:-1;
+   items[i===-1?(d>0?0:items.length-1):(i+d+items.length)%items.length].focus()
+ });
+ list.onclick=()=>setOpen(false);
+ window.addEventListener('pageshow',()=>setOpen(false))
+})();
+</script></body></html>
