@@ -37,10 +37,59 @@ footer{font-size:14px;padding:35px 0 50px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{aside,nav,footer,.next{display:none}.body{display:block}section{break-inside:avoid}dl div{padding:8px 0}}
 h1,h2{text-wrap:balance} @media(max-width:480px){h1{font-size:clamp(28px,7.9vw,34px)}}
+section, .body>div{min-width:0}
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden;font-size:14px;box-shadow:0 6px 20px #31251904}
+.lab header{height:auto;padding:18px 23px;width:100%;gap:12px;background:linear-gradient(110deg,var(--wash),#fff)}
+.lab h3{font-size:18px;line-height:1.5}
+.lab small{white-space:nowrap;font:12px Arial;color:var(--tone);border:1px solid currentColor;padding:5px 9px;border-radius:20px}
+.flow,.params,.output,.note{margin:20px 24px}
+.flow{display:flex;gap:24px}
+.flow div{position:relative;flex:1;text-align:center;background:#f6f6f3;border-radius:8px;padding:9px 3px;font-size:13px}
+.flow div:last-child{background:var(--wash);color:var(--tone);font-weight:bold}
+.flow div+div:before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-20px;color:#86867d}
+.params,.choose,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.params{border-top:1px solid #ecece8;padding-top:18px}
+.choose{gap:6px}
+.lab button{background:white;border:1px solid var(--line);padding:7px 14px;font:inherit;font-size:13px;border-radius:20px;cursor:pointer;color:inherit}
+.lab button:hover{border-color:var(--tone)}
+.lab button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#fff}
+.slider{flex:1;min-width:190px;font-size:13px;gap:8px}
+.slider input{flex:1;min-width:52px;width:80px;accent-color:var(--tone);cursor:ew-resize}
+.slider output{color:var(--tone);font-weight:bold;font-variant-numeric:tabular-nums}
+.note{background:#f7f7f4;padding:12px 16px;border-left:3px solid var(--tone);color:#44443f;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stats div{padding:12px 15px;background:var(--wash);border-radius:9px;font-size:13px}
+.stats b{display:block;font-size:23px;letter-spacing:-.6px;color:var(--tone);font-variant-numeric:tabular-nums;line-height:1.4}
+.row{display:grid;grid-template-columns:105px 1fr 76px;align-items:center;gap:12px;font-size:13px;margin:10px 0}
+.row i{height:13px;background:#f0f0ec;border-radius:3px;overflow:hidden}
+.row em{display:block;height:100%;background:var(--tone);border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.lab svg{display:block;width:100%;height:auto}
+.lab table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:8px;border-bottom:1px solid #e9e9e5}
+.lab th{background:#f6f6f3;color:#595955}
+.lab .hot{color:var(--tone);font-weight:700;background:var(--wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.drawing{background:radial-gradient(#0001 .8px,transparent .9px) 0 0/12px 12px,#fafaf8;border-radius:10px}
+.report{padding:14px 18px;border:1px dashed #c9c9c2;border-radius:8px}
+.report b{color:var(--tone)}
+.lab h4{margin:10px 0 6px;font-size:14px}
+.lab+dl{background:none;padding:0;margin-top:12px}
+.lab+dl div{padding:14px 0}
+aside .guide{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@media(max-width:620px){
+.lab header{padding:14px}.lab h3{font-size:16px}.lab small{font-size:11px;padding:4px 7px}
+.flow,.params,.output,.note{margin:15px 13px}.flow{gap:16px}.flow div{font-size:12px;display:grid;align-items:center;line-height:1.5}.flow div+div:before{left:-14px}
+.lab button{padding:6px 9px;font-size:12px}.lab th,.lab td{padding:6px 3px;font-size:12px}
+.stats{gap:5px}.stats div{padding:9px 5px;font-size:11px}.stats b{font-size:clamp(14px,4.3vw,20px)}
+.row{grid-template-columns:77px 1fr 59px;gap:6px;font-size:12px}.split{grid-template-columns:1fr;gap:10px}
+.slider{min-width:100%}.note{padding:10px}.lab .report{font-size:13px}
+}
+@media print{.lab{break-inside:avoid}.lab *{print-color-adjust:exact}section{break-inside:auto}}
 </style></head><body id="top" style="--tone:#2552c3;--wash:#eaf0fd">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="index.html#work">← 全部项目</a><a href="index.html#career">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
 <main><div class="hero"><div><small>03 / 百度搜索　·　2017.06 — 2020.03</small><h1>为小说频道找到第一批读者</h1><p>频道刚上线时，缺少站内阅读记录。我先从搜索数据里找到阅读兴趣，再通过协同过滤寻找相似用户，让频道从第一批读者开始积累自己的推荐信号。</p><br><small>UBS · 大数据开发 · 北京</small></div><div class="art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 360 222" style="background:#dce6ff"><path d="M178 112 L208 112L202.76006844729034 123.51870645725873" fill="none" stroke="#7899fa"/><circle cx="208" cy="112" r="3" fill="#2857ed"/><path d="M178 112 L149.97903880943267 129.45396858544174L140.38028512918308 115.64654100826696" fill="none" stroke="#7899fa"/><circle cx="149.97903880943267" cy="129.45396858544174" r="4" fill="#2857ed"/><path d="M178 112 L182.02495323821452 80.8399710356149L207.19587229336116 87.8279268292487" fill="none" stroke="#7899fa"/><circle cx="182.02495323821452" cy="80.8399710356149" r="5" fill="#2857ed"/><path d="M178 112 L210.85097098474176 141.1434839605409L180.91359271038314 148.6665116421555" fill="none" stroke="#7899fa"/><circle cx="210.85097098474176" cy="141.1434839605409" r="6" fill="#2857ed"/><path d="M178 112 L116.94935294076413 104.65038290363918L133.7155295743136 82.49328317105625" fill="none" stroke="#7899fa"/><circle cx="116.94935294076413" cy="104.65038290363918" r="3" fill="#2857ed"/><path d="M178 112 L237.06977711127445 86.4591291031793L247.96042098507033 113.60045704772611" fill="none" stroke="#7899fa"/><circle cx="237.06977711127445" cy="86.4591291031793" r="4" fill="#2857ed"/><path d="M178 112 L157.73424621532718 163.21848846817372L118.74434279701202 146.49126704193355" fill="none" stroke="#7899fa"/><circle cx="157.73424621532718" cy="163.21848846817372" r="5" fill="#2857ed"/><path d="M178 112 L138.38164148262283 60.09507987615361L188.40114959384908 53.9492794300774" fill="none" stroke="#7899fa"/><circle cx="138.38164148262283" cy="60.09507987615361" r="6" fill="#2857ed"/><path d="M178 112 L266.28671258950584 133.94469025016772L232.64425031055694 164.01002530145416" fill="none" stroke="#7899fa"/><circle cx="266.28671258950584" cy="133.94469025016772" r="3" fill="#2857ed"/><path d="M178 112 L83.70387895875973 138.44353410118688L78.21649045653623 97.61914586671521" fill="none" stroke="#7899fa"/><circle cx="83.70387895875973" cy="138.44353410118688" r="4" fill="#2857ed"/><path d="M178 112 L224.65969080706967 44.262738521904524L272.7559852831573 74.00933503878147" fill="none" stroke="#7899fa"/><circle cx="224.65969080706967" cy="44.262738521904524" r="5" fill="#2857ed"/><path d="M178 112 L213.26995295100767 188.571835982094L143.52762056940733 188.73960449517733" fill="none" stroke="#7899fa"/><circle cx="213.26995295100767" cy="188.571835982094" r="6" fill="#2857ed"/><path d="M178 112 L69.01127476465601 69.00669268855746L123.74749899814462 34.669121168551314" fill="none" stroke="#7899fa"/><circle cx="69.01127476465601" cy="69.00669268855746" r="3" fill="#2857ed"/><path d="M178 112 L308.88829231152295 92.47730852823871L302.237564513443 146.14268802373897" fill="none" stroke="#7899fa"/><circle cx="308.88829231152295" cy="92.47730852823871" r="4" fill="#2857ed"/><path d="M178 112 L96.27183209540927 190.9635095370732L44.97896267972092 145.7913041864553" fill="none" stroke="#7899fa"/><circle cx="96.27183209540927" cy="190.9635095370732" r="5" fill="#2857ed"/><path d="M178 112 L158.8054465558893 10.838556948802179L246.15812116064035 21.13797730416013" fill="none" stroke="#7899fa"/><circle cx="158.8054465558893" cy="10.838556948802179" r="6" fill="#2857ed"/><path d="M178 112 L298.75461564920727 181.28770498759656L220.12958331287007 215.5501763023624" fill="none" stroke="#7899fa"/><circle cx="298.75461564920727" cy="181.28770498759656" r="3" fill="#2857ed"/><path d="M178 112 L12.137500065671162 116.59345488965275L37.29356614047663 52.107093615557005" fill="none" stroke="#7899fa"/><circle cx="12.137500065671162" cy="116.59345488965275" r="4" fill="#2857ed"/><path d="M178 112 L301.4175257892766 28.594973381145564L349.1167920727013 90.5498694438977" fill="none" stroke="#7899fa"/><circle cx="301.4175257892766" cy="28.594973381145564" r="5" fill="#2857ed"/><path d="M178 112 L169.46614302343815 235.6238752306038L68.30480584456936 210.7545539655928" fill="none" stroke="#7899fa"/><circle cx="169.46614302343815" cy="235.6238752306038" r="6" fill="#2857ed"/><circle cx="178" cy="112" r="34" fill="#2857ed"/><g fill="none" stroke="white" stroke-width="4"><circle cx="175" cy="109" r="12"/><path d="M184 118l10 10"/></g></svg></div></div>
-<div class="metrics"><div><strong>10 亿</strong><span>搜索指标覆盖用户</span></div><div><strong>35%</strong><span>异常发现效率提升</span></div><div><strong>千万级</strong><span>小说频道日活用户</span></div></div><div class="body"><aside><b>阶段与产物</b><a href="#stage-1"><span>01</span>搜索实时计算</a><a href="#stage-2"><span>02</span>垂类数据挖掘</a><a href="#stage-3"><span>03</span>协同过滤与冷启动</a><a href="#stage-4"><span>04</span>在线推荐与持续增长</a></aside><div>
+<div class="metrics"><div><strong>10 亿</strong><span>搜索指标覆盖用户</span></div><div><strong>35%</strong><span>异常发现效率提升</span></div><div><strong>千万级</strong><span>小说频道日活用户</span></div></div><div class="body"><aside><b>阶段与产物</b><a href="#stage-1"><span>01</span>搜索实时计算</a><a href="#stage-2"><span>02</span>垂类数据挖掘</a><a href="#stage-3"><span>03</span>协同过滤与冷启动</a><a href="#stage-4"><span>04</span>在线推荐与持续增长</a><p class="guide">各阶段均可交互。演示采用虚构样本，项目实绩见页首与产物说明。</p></aside><div>
 <section id="stage-1"><small>STAGE 01 / 04</small><h2>搜索实时计算</h2><p>PC 与移动端各自产生展现、点击记录，需要先把两端信号放在一起看。</p><dl><div><dt>流式计算算子</dt><dd>自主开发算子，实时处理多端搜索展现和点击数据，统一核心指标的计算。</dd></div><div><dt>监控与告警系统</dt><dd>建立覆盖 10 亿搜索用户的指标体系，通过数据建模识别异常，实现分钟级告警，异常发现效率提升 35%。</dd></div></dl></section>
 <section id="stage-2"><small>STAGE 02 / 04</small><h2>垂类数据挖掘</h2><p>把手机百度的行为数据按业务问题重新组织，方便频道团队理解谁在使用、参与了什么活动、偏好哪些内容。</p><dl><div><dt>用户、活动、内容主题数仓</dt><dd>围绕三个主题建设垂类数仓，覆盖百度 30% 的用户和近 50% 的使用时长。</dd></div><div><dt>阅读兴趣信号</dt><dd>从搜索行为中挖掘与阅读相关的偏好，为缺少频道内行为的新用户提供推荐依据。</dd></div></dl></section>
 <section id="stage-3"><small>STAGE 03 / 04</small><h2>协同过滤与冷启动</h2><p>先确定谁更可能成为读者，再解决这些用户进入频道后应该看到什么。</p><dl><div><dt>启动用户筛选策略</dt><dd>从已表现出阅读兴趣的用户出发，通过协同过滤寻找行为相似的人群，确定首批潜在读者。</dd></div><div><dt>首批个性化推荐</dt><dd>利用相似用户的内容偏好，为缺少阅读历史的新读者选择推荐内容。频道单月用户突破百万。</dd></div></dl></section>
@@ -53,4 +102,62 @@ const current=stages.filter(s=>s.getBoundingClientRect().top<innerHeight*.35).le
 links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)))
 }
 addEventListener('scroll',highlight,{passive:true});highlight()
+
+const digits=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+const bars=(rows,limit=Math.max(...rows.map(r=>r[1])))=>rows.map(([name,v,label,opacity=1])=>`<div class="row"><span>${name}</span><i><em style="width:${Math.min(100,100*v/(limit||1))}%;opacity:${opacity}"></em></i><b>${label??digits(v)}</b></div>`).join('');
+function table(head,rows,highlight=-1){
+return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight===i?'hot':'')+'">'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const split=(a,b)=>'<div class="split"><div>'+a+'</div><div>'+b+'</div></div>';
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const report=(a,b)=>`<div class="report"><b>${a}</b><p>${b}</p></div>`;
+const choice=(name,...opts)=>({name,opts,value:0});
+const slider=(name,value,min,max,unit,step=1)=>({name,value,min,max,unit,step});
+function demo(n,title,flow,controls,render){
+ const el=document.createElement('div');el.className='lab';
+ const panel=stages[n-1];panel.querySelector('dl').before(el);
+ el.innerHTML=`<header><h3>${title}</h3><small>模拟数据</small></header><div class="flow">${flow.map(x=>'<div>'+x+'</div>').join('')}</div><div class="params"></div><div class="output"></div><p class="note" aria-live="polite"></p>`;
+ const update=()=>{
+ const [html,note]=render(...controls.map(c=>c.value));
+ el.querySelector('.output').innerHTML=html;
+ el.querySelector('.note').textContent=note
+ };
+ controls.forEach(c=>{
+ const group=document.createElement(c.opts?'div':'label');
+ el.querySelector('.params').append(group);
+ if(c.opts){
+ group.className='choose';group.setAttribute('role','group');group.setAttribute('aria-label',c.name);
+ c.opts.forEach((opt,i)=>{
+ const b=document.createElement('button');b.textContent=opt;b.setAttribute('aria-pressed',i===c.value);
+ b.onclick=()=>{c.value=i;[...group.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));update()};
+ group.append(b)
+ })
+ }else{
+ group.className='slider';group.innerHTML=`${c.name}<input aria-label="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><output>${c.value}${c.unit}</output>`;
+ group.querySelector('input').oninput=e=>{c.value=+e.target.value;group.querySelector('output').textContent=c.value+c.unit;update()}
+ }
+ });
+ update()
+}
+
+demo(1,'分钟级点击率监控',['多端日志','窗口聚合','计算 CTR','阈值告警'],[choice('终端','全端','PC','移动端'),slider('告警下限',6,2,10,'%',.5)],(i,r)=>{
+const pc=[90,91,89,87,85,87,88,89,91,92,88,90],mobile=[144,150,136,144,92,62,74,96,130,146,154,148];
+const points=pc.map((v,j)=>100*[v+mobile[j],v,mobile[j]][i]/[3000,1000,2000][i]);
+const x=j=>36+j*45,y=v=>168-14*v,alerts=points.filter(v=>v<r).length;
+const chart=[0,3,6,9].map(v=>`<path d="M36 ${y(v)}H540" stroke="#e5e5e0"/><text x="2" y="${y(v)+5}">${v}%</text>`).join('')+
+`<path d="M36 ${y(r)}H540" stroke="#d45023" stroke-width="2" stroke-dasharray="6 5"/><polyline fill="none" stroke="#2552c3" stroke-width="3" points="${points.map((v,j)=>x(j)+','+y(v)).join(' ')}"/>`+points.map((v,j)=>`<circle cx="${x(j)}" cy="${y(v)}" r="5" fill="${v<r?'#d45023':'#2552c3'}"/>`).join('')+
+[0,4,8,11].map(j=>`<text x="${x(j)}" y="192" text-anchor="middle">10:${String(j).padStart(2,'0')}</text>`).join('');
+return [svg(570,200,chart)+stats([digits([3000,1000,2000][i]),'每分钟展现'],[Math.min(...points).toFixed(2)+'%','最低点击率'],[alerts+' 分钟','低于下限']),`CTR = 点击量 ÷ 展现量。虚线为 ${r}% 下限，橙点为告警。${alerts?'切换终端，比较同一时间的异常。':'当前没有低于阈值的分钟。'}`]});
+demo(2,'从搜索行为构建兴趣画像',['搜索记录','关联活动','匹配内容','用户画像'],[choice('用户样本','读者 A','读者 B','读者 C')],i=>{
+const logs=[[[6,2],[3,1],[1,0]],[[1,0],[7,3],[2,0]],[[2,1],[1,0],[6,4]]][i],types=['悬疑','科幻','历史'],scores=logs.map(([a,b])=>a+2*b),sum=scores.reduce((a,b)=>a+b),top=scores.indexOf(Math.max(...scores));
+return [table(['搜索词','主题活动','点击','参与'],logs.map(([a,b],j)=>[['密室推理','星际旅行','唐代故事'][j],types[j]+'书单',a,b]),top)+'<h4>兴趣权重</h4>'+bars(types.map((t,j)=>[t,scores[j]/sum*100,(scores[j]/sum*100).toFixed(1)+'%',j===top?1:.45]),100),`样例权重 = 点击次数 + 2 × 活动参与次数，归一化后「${types[top]}」最高。这里将用户、活动和内容三个主题关联起来。`]});
+demo(3,'用协同过滤寻找启动用户',['搜索兴趣','余弦相似度','筛选近邻','推荐书目'],[choice('种子用户','悬疑偏好','科幻偏好','历史偏好'),slider('入选阈值',.75,.5,1,'',.05)],(i,r)=>{
+const seed=[[5,2,1],[1,5,2],[1,1,5]][i],candidates=[[5,1,0],[0,4,2],[2,0,5],[3,3,2],[1,3,4]],books=['雾港来信','恒星航线','长安旧事','时间谜局','古城星图'];
+const rank=candidates.map((a,j)=>({j,a,s:a.reduce((sum,x,k)=>sum+x*seed[k],0)/(Math.hypot(...a)*Math.hypot(...seed))})).sort((a,b)=>b.s-a.s);
+const matches=rank.filter(v=>v.s>=r);
+return [report('种子向量 · ['+seed.join(', ')+']','向量依次表示悬疑、科幻和历史搜索兴趣。每位候选读者对应一本已读书。')+'<br>'+table(['读者','兴趣向量','相似度','已读书目'],rank.map(({j,a,s})=>[String.fromCharCode(65+j),a.join(' / '),s.toFixed(3)+(s>=r?' ✓':''),books[j]]))+'<h4>相似度排序</h4>'+bars(rank.map(({j,s})=>['读者 '+String.fromCharCode(65+j),s,s.toFixed(3),s>=r?1:.22]),1),matches.length?`入选 ${matches.length} 位潜在启动用户。按近邻相似度排序，给种子用户优先推荐《${books[matches[0].j]}》。`:'没有读者达到当前阈值。调低阈值，观察覆盖人数和相似度的取舍。']});
+demo(4,'增长漏斗：从触达到回访',['推荐曝光','进入频道','开始阅读','次日回访'],[slider('进入率',20,5,60,'%'),slider('开读率',60,10,100,'%'),slider('回访率',30,5,80,'%')],(a,b,c)=>{
+const visits=10000*a/100,reads=Math.round(visits*b/100),back=Math.round(reads*c/100);
+return [bars([['推荐曝光',10000],['进入频道',visits],['开始阅读',reads],['次日回访',back]],10000)+stats([digits(back),'次日回访人数'],[(back/100).toFixed(2)+'%','全程转化率'],[(back>=360?'+':'')+(back-360),'较初始回访人数']),`固定曝光 10,000 人，三个环节逐步相乘。其他条件不变时，开读率每提高 1 个百分点，预计增加 ${(visits*c/10000).toFixed(1)} 人回访。`]})
+
 </script></body></html>

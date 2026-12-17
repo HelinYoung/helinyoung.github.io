@@ -37,10 +37,59 @@ footer{font-size:14px;padding:35px 0 50px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{aside,nav,footer,.next{display:none}.body{display:block}section{break-inside:avoid}dl div{padding:8px 0}}
 h1,h2{text-wrap:balance} @media(max-width:480px){h1{font-size:clamp(28px,7.9vw,34px)}}
+section, .body>div{min-width:0}
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden;font-size:14px;box-shadow:0 6px 20px #31251904}
+.lab header{height:auto;padding:18px 23px;width:100%;gap:12px;background:linear-gradient(110deg,var(--wash),#fff)}
+.lab h3{font-size:18px;line-height:1.5}
+.lab small{white-space:nowrap;font:12px Arial;color:var(--tone);border:1px solid currentColor;padding:5px 9px;border-radius:20px}
+.flow,.params,.output,.note{margin:20px 24px}
+.flow{display:flex;gap:24px}
+.flow div{position:relative;flex:1;text-align:center;background:#f6f6f3;border-radius:8px;padding:9px 3px;font-size:13px}
+.flow div:last-child{background:var(--wash);color:var(--tone);font-weight:bold}
+.flow div+div:before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-20px;color:#86867d}
+.params,.choose,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.params{border-top:1px solid #ecece8;padding-top:18px}
+.choose{gap:6px}
+.lab button{background:white;border:1px solid var(--line);padding:7px 14px;font:inherit;font-size:13px;border-radius:20px;cursor:pointer;color:inherit}
+.lab button:hover{border-color:var(--tone)}
+.lab button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#fff}
+.slider{flex:1;min-width:190px;font-size:13px;gap:8px}
+.slider input{flex:1;min-width:52px;width:80px;accent-color:var(--tone);cursor:ew-resize}
+.slider output{color:var(--tone);font-weight:bold;font-variant-numeric:tabular-nums}
+.note{background:#f7f7f4;padding:12px 16px;border-left:3px solid var(--tone);color:#44443f;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stats div{padding:12px 15px;background:var(--wash);border-radius:9px;font-size:13px}
+.stats b{display:block;font-size:23px;letter-spacing:-.6px;color:var(--tone);font-variant-numeric:tabular-nums;line-height:1.4}
+.row{display:grid;grid-template-columns:105px 1fr 76px;align-items:center;gap:12px;font-size:13px;margin:10px 0}
+.row i{height:13px;background:#f0f0ec;border-radius:3px;overflow:hidden}
+.row em{display:block;height:100%;background:var(--tone);border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.lab svg{display:block;width:100%;height:auto}
+.lab table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:8px;border-bottom:1px solid #e9e9e5}
+.lab th{background:#f6f6f3;color:#595955}
+.lab .hot{color:var(--tone);font-weight:700;background:var(--wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.drawing{background:radial-gradient(#0001 .8px,transparent .9px) 0 0/12px 12px,#fafaf8;border-radius:10px}
+.report{padding:14px 18px;border:1px dashed #c9c9c2;border-radius:8px}
+.report b{color:var(--tone)}
+.lab h4{margin:10px 0 6px;font-size:14px}
+.lab+dl{background:none;padding:0;margin-top:12px}
+.lab+dl div{padding:14px 0}
+aside .guide{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@media(max-width:620px){
+.lab header{padding:14px}.lab h3{font-size:16px}.lab small{font-size:11px;padding:4px 7px}
+.flow,.params,.output,.note{margin:15px 13px}.flow{gap:16px}.flow div{font-size:12px;display:grid;align-items:center;line-height:1.5}.flow div+div:before{left:-14px}
+.lab button{padding:6px 9px;font-size:12px}.lab th,.lab td{padding:6px 3px;font-size:12px}
+.stats{gap:5px}.stats div{padding:9px 5px;font-size:11px}.stats b{font-size:clamp(14px,4.3vw,20px)}
+.row{grid-template-columns:77px 1fr 59px;gap:6px;font-size:12px}.split{grid-template-columns:1fr;gap:10px}
+.slider{min-width:100%}.note{padding:10px}.lab .report{font-size:13px}
+}
+@media print{.lab{break-inside:avoid}.lab *{print-color-adjust:exact}section{break-inside:auto}}
 </style></head><body id="top" style="--tone:#be4119;--wash:#faeee6">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="index.html#work">← 全部项目</a><a href="index.html#career">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
 <main><div class="hero"><div><small>01 / 傲朔科技　·　2026.02 — 至今</small><h1>从设计草图到工厂生产</h1><p>我在傲基带队成立傲朔科技，和工厂一起解决一个具体问题：设计师选中的一款家具，怎样才能更快地变成可生产、可上架的商品？</p><br><small>AI 创新负责人 · 深圳</small></div><div class="art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 360 222" style="background:#ffe5d6"><path d="M0 72l360 139M0 148L360 9M78 53v116M278 62v110M20 105l300 116" stroke="#df8055" stroke-dasharray="4 4" fill="none"/><g stroke="#9e3614" stroke-linejoin="round"><path fill="#fa6933" d="M79.44,121.32 223.76,177.08 223.76,112.08000000000001 79.44,56.31999999999999Z"/><path fill="#bc4117" d="M276.56,156.68 223.76,177.08 223.76,112.08000000000001 276.56,91.68Z"/><path fill="#ffac7b" d="M132.24,35.91999999999999 276.56,91.68 223.76,112.08000000000001 79.44,56.31999999999999Z"/><path fill="#fa6933" d="M75.92,119.36 120.8,136.7 120.8,79.69999999999999 75.92,62.36Z"/><path fill="#bc4117" d="M124.32,135.34 120.8,136.7 120.8,79.69999999999999 124.32,78.34Z"/><path fill="#ffac7b" d="M79.44,61 124.32,78.34 120.8,79.69999999999999 75.92,62.36Z"/><path fill="#fa6933" d="M124.32,138.06 169.2,155.4 169.2,98.4 124.32,81.06Z"/><path fill="#bc4117" d="M172.72,154.04 169.2,155.4 169.2,98.4 172.72,97.03999999999999Z"/><path fill="#ffac7b" d="M127.84,79.69999999999999 172.72,97.03999999999999 169.2,98.4 124.32,81.06Z"/><path fill="#fa6933" d="M172.72,156.76 217.6,174.1 217.6,117.1 172.72,99.75999999999999Z"/><path fill="#bc4117" d="M221.12,172.74 217.6,174.1 217.6,117.1 221.12,115.74000000000001Z"/><path fill="#ffac7b" d="M176.24,98.4 221.12,115.74000000000001 217.6,117.1 172.72,99.75999999999999Z"/><path fill="#fa6933" d="M75.92,35.31999999999999 223.76,92.44 223.76,87.44 75.92,30.319999999999993Z"/><path fill="#bc4117" d="M280.08,70.68 223.76,92.44 223.76,87.44 280.08,65.68Z"/><path fill="#ffac7b" d="M132.24,8.560000000000002 280.08,65.68 223.76,87.44 75.92,30.319999999999993Z"/><path fill="#fa6933" d="M78.56,140.66 83.84,142.7 83.84,124.7 78.56,122.66Z"/><path fill="#bc4117" d="M89.12,140.66 83.84,142.7 83.84,124.7 89.12,122.66Z"/><path fill="#ffac7b" d="M83.84,120.62 89.12,122.66 83.84,124.7 78.56,122.66Z"/><path fill="#fa6933" d="M215.84,193.7 221.12,195.74 221.12,177.74 215.84,175.7Z"/><path fill="#bc4117" d="M226.4,193.7 221.12,195.74 221.12,177.74 226.4,175.7Z"/><path fill="#ffac7b" d="M221.12,173.66 226.4,175.7 221.12,177.74 215.84,175.7Z"/><path fill="#fa6933" d="M264.24,175 269.52,177.04 269.52,159.04 264.24,157Z"/><path fill="#bc4117" d="M274.8,175 269.52,177.04 269.52,159.04 274.8,157Z"/><path fill="#ffac7b" d="M269.52,154.96 274.8,157 269.52,159.04 264.24,157Z"/></g></svg></div></div>
-<div class="metrics"><div><strong>200+</strong><span>AI 设计方案（款）</span></div><div><strong>40%</strong><span>节省人工时间</span></div><div><strong>300+</strong><span>工业软件覆盖工厂（家）</span></div></div><div class="body"><aside><b>阶段与产物</b><a href="#stage-1"><span>01</span>市场研究与选品</a><a href="#stage-2"><span>02</span>系列设计与工程制图</a><a href="#stage-3"><span>03</span>拆单与生产交付</a><a href="#stage-4"><span>04</span>商品上架与工厂共创</a></aside><div>
+<div class="metrics"><div><strong>200+</strong><span>AI 设计方案（款）</span></div><div><strong>40%</strong><span>节省人工时间</span></div><div><strong>300+</strong><span>工业软件覆盖工厂（家）</span></div></div><div class="body"><aside><b>阶段与产物</b><a href="#stage-1"><span>01</span>市场研究与选品</a><a href="#stage-2"><span>02</span>系列设计与工程制图</a><a href="#stage-3"><span>03</span>拆单与生产交付</a><a href="#stage-4"><span>04</span>商品上架与工厂共创</a><p class="guide">各阶段均可交互。演示采用虚构样本，项目实绩见页首与产物说明。</p></aside><div>
 <section id="stage-1"><small>STAGE 01 / 04</small><h2>市场研究与选品</h2><p>在画第一张图之前，先让产品团队判断要做什么、为什么值得做。</p><dl><div><dt>设计元素与趋势库</dt><dd>整理海外独立站、设计平台和趋势网站的风格素材，结合 50 多项家具行业知识，为系列设计提供参考。</dd></div><div><dt>销量预测模型</dt><dd>用亚马逊等平台的数据估计销量，预测准确率约 70%，用于比较新品机会。</dd></div><div><dt>批量选品报告</dt><dd>将分析步骤写成选品 Skill，把市场信息和销量预估整理到同一份立项评审材料中。</dd></div></dl></section>
 <section id="stage-2"><small>STAGE 02 / 04</small><h2>系列设计与工程制图</h2><p>设计评审关注风格和系列感，工程团队还需要知道产品的结构和用料。</p><dl><div><dt>系列设计方案</dt><dd>用 furni.ai 生成不同款式，供设计团队筛选和迭代。累计输出 200 多款，占新品方案的 60%。</dd></div><div><dt>3D 模型与 CAD 工程图</dt><dd>将入选方案转为三维模型，再生成工程图。根据工厂反馈多轮修正，CAD 出图准确率提升至 60%。</dd></div><div><dt>BOM 物料清单</dt><dd>把设计用料整理成清单，供工厂核对并衔接拆单。</dd></div></dl><div class="resource"><a href="https://id.myfurniai.com/" target="_blank" rel="noopener">工业设计 ↗</a></div></section>
 <section id="stage-3"><small>STAGE 03 / 04</small><h2>拆单与生产交付</h2><p>我和团队引入拆单软件并做二次开发，将工程资料接入工厂现有的订单与生产流程。</p><dl><div><dt>生产任务与排程</dt><dd>衔接订单管理 OMS、制造执行 MES 和计划排程 APS，将设计拆分为加工任务，输出机台脚本和排程日志。</dd></div><div><dt>组装及包装说明书</dt><dd>把零部件的装配顺序和装箱要求分别交给组装人员和包装团队。</dd></div><div><dt>工业 SaaS 产品</dt><dd>一年内覆盖 300 多家工厂。工业设计解决方案另有 10 多家付费客户，签约金额达百万元人民币。</dd></div></dl><div class="resource"><a href="https://myfurniai.com/products.html#delivery" target="_blank" rel="noopener">拆单与交付 ↗</a></div></section>
@@ -53,4 +102,70 @@ const current=stages.filter(s=>s.getBoundingClientRect().top<innerHeight*.35).le
 links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)))
 }
 addEventListener('scroll',highlight,{passive:true});highlight()
+
+const digits=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+const bars=(rows,limit=Math.max(...rows.map(r=>r[1])))=>rows.map(([name,v,label,opacity=1])=>`<div class="row"><span>${name}</span><i><em style="width:${Math.min(100,100*v/(limit||1))}%;opacity:${opacity}"></em></i><b>${label??digits(v)}</b></div>`).join('');
+function table(head,rows,highlight=-1){
+return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight===i?'hot':'')+'">'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const split=(a,b)=>'<div class="split"><div>'+a+'</div><div>'+b+'</div></div>';
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const report=(a,b)=>`<div class="report"><b>${a}</b><p>${b}</p></div>`;
+const choice=(name,...opts)=>({name,opts,value:0});
+const slider=(name,value,min,max,unit,step=1)=>({name,value,min,max,unit,step});
+function demo(n,title,flow,controls,render){
+ const el=document.createElement('div');el.className='lab';
+ const panel=stages[n-1];panel.querySelector('dl').before(el);
+ el.innerHTML=`<header><h3>${title}</h3><small>模拟数据</small></header><div class="flow">${flow.map(x=>'<div>'+x+'</div>').join('')}</div><div class="params"></div><div class="output"></div><p class="note" aria-live="polite"></p>`;
+ const update=()=>{
+ const [html,note]=render(...controls.map(c=>c.value));
+ el.querySelector('.output').innerHTML=html;
+ el.querySelector('.note').textContent=note
+ };
+ controls.forEach(c=>{
+ const group=document.createElement(c.opts?'div':'label');
+ el.querySelector('.params').append(group);
+ if(c.opts){
+ group.className='choose';group.setAttribute('role','group');group.setAttribute('aria-label',c.name);
+ c.opts.forEach((opt,i)=>{
+ const b=document.createElement('button');b.textContent=opt;b.setAttribute('aria-pressed',i===c.value);
+ b.onclick=()=>{c.value=i;[...group.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));update()};
+ group.append(b)
+ })
+ }else{
+ group.className='slider';group.innerHTML=`${c.name}<input aria-label="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><output>${c.value}${c.unit}</output>`;
+ group.querySelector('input').oninput=e=>{c.value=+e.target.value;group.querySelector('output').textContent=c.value+c.unit;update()}
+ }
+ });
+ update()
+}
+
+function cabinet(width,finish,view=0){
+const color=['#c58b5a','#754936','#dedacf'][finish],w=width/6,x=(320-w)/2,doors=width<1200?2:3,gap=view===2?28:0;
+let body=`<ellipse cx="165" cy="190" rx="${w*.56}" ry="12" fill="#0001"/><g stroke="#503729" stroke-width="1" stroke-linejoin="round" fill="${color}">`;
+for(let i of [x+6,x+w-12])body+=`<path d="M${i} 158v24h6v-24Z" fill="#51382a"/>`;
+body+=`<path d="M${x} 68h${w}v94H${x}Z"/><path d="M${x+w} 68l22 -16v94l-22 16Z" fill="#0003"/>
+<g transform="translate(0,-${gap})"><path d="M${x-2} 63l22 -16h${w+4}l-22 16Z"/><path d="M${x-2} 63h${w+4}v5H${x-2}Z"/></g>`;
+for(let i=0;i<doors;i++){
+const dx=x+i*w/doors+2;
+body+=`<g transform="translate(${(i-(doors-1)/2)*gap*.55} ${gap*.42})"><rect x="${dx}" y="70" width="${w/doors-4}" height="89" rx="1"/><circle cx="${dx+w/doors-14}" cy="91" r="2.5" fill="#eac584"/>`;
+for(let j=1;j<9;j++)body+=`<path d="M${dx+j*(w/doors-4)/9} 72q-3 44 0 85" stroke="#442d181c"/>`;
+body+='</g>'}
+body+='</g>';
+if(view===1)body+=`<path stroke="#be4119" d="M${x} 35h${w}M${x} 29v12M${x+w} 29v12"/><text x="160" y="25" text-anchor="middle" fill="#be4119" font-size="14">${width} mm</text>`;
+return '<div class="drawing">'+svg(320,211,body)+'</div>'
+}
+demo(1,'哪款边柜值得打样？',['趋势样本','需求预估','选品报告'],[choice('市场风格','自然原木','复古胡桃','极简米白')],i=>{
+const base=[310,268,350][i],rate=[.18,.32,-.08][i],units=Math.round(base*(1+rate));
+return [split(cabinet(1200,i),'<h4>同风格商品 · 月销量（件）</h4>'+bars([['上月样本',base,base,.45],['下月预估',units]],400)+report('选品建议', ['保留浅色木纹，优先验证三门款。','增速较快，先做深色小批量打样。','需求回落，先测试小尺寸再备货。'][i])),`示例估算：上月样本 ${base} 件 ×（1 + 趋势变化率 ${Math.round(rate*100)}%），下月约 ${units} 件。仅展示选品逻辑。`]});
+demo(2,'从系列方案到物料清单',['尺寸参数','结构示意','BOM 清单'],[choice('木色','原木','胡桃','米白'),slider('柜宽',1200,900,1500,' mm',100)],(i,w)=>{
+const d=w<1200?2:3;
+return [split(cabinet(w,i,1),table(['部件','规格 mm','数量'],[['顶底板',w+' × 400',2],['侧板','600 × 400',2],['门板',Math.floor((w-6)/d)+' × 560',d],['铰链','缓冲型',d*2]])),`${['原木','胡桃','米白'][i]}色 · ${w} mm。示例规则按 1,200 mm 区分双门和三门，门板与铰链数量同步变化。尺寸仅作结构演示。`]});
+demo(3,'订单如何拆到生产工位？',['订单数量','工位排程','包装交付'],[slider('订单量',60,10,200,' 套',10),choice('生产配置','单线','双线')],(n,l)=>{
+const times=[12,18,24].map(t=>Math.ceil(n*t/(l+1)/60));
+return [split(cabinet(1200,0,2),'<h4>各工序占用时长</h4>'+bars(['开料','封边打孔','包装'].map((t,i)=>[t,times[i],times[i]+' h',.55+i*.2]))),`三门柜拆单：${7*n} 块主体及门板、${6*n} 个铰链。每套分板件包与五金包，共 ${2*n} 包。按每套 12、18、24 分钟估算，各工序独立向上取整。`]});
+demo(4,'一款产品，三套上架素材',['工厂样品','商品套图','渠道投放'],[choice('销售渠道','Amazon','Walmart','Temu')],i=>{
+const [type,width,desc]=[['白底主图',1200,'突出三门柜外观，副图展开收纳空间。'],['尺寸说明',1200,'对照摆放空间，展示尺寸和材质。'],['结构拆解',1200,'搭配组装短视频，说明板件与安装次序。']][i];
+return [split(cabinet(width,0,i),report(type+' · '+width+' mm',desc)+table(['素材','数量'],[['商品图片',[7,5,6][i]+' 张'],['展示视频',[30,20,15][i]+' 秒']])),['同步工厂打样款与主图，检查实物颜色。','核对工厂规格表和商品页尺寸，减少选购疑问。','将说明书步骤转为视频分镜，供卖家投放测试。'][i]+' 渠道配置为示例，不代表平台要求。']})
+
 </script></body></html>

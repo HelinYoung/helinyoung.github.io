@@ -37,10 +37,59 @@ footer{font-size:14px;padding:35px 0 50px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{aside,nav,footer,.next{display:none}.body{display:block}section{break-inside:avoid}dl div{padding:8px 0}}
 h1,h2{text-wrap:balance} @media(max-width:480px){h1{font-size:clamp(28px,7.9vw,34px)}}
+section, .body>div{min-width:0}
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden;font-size:14px;box-shadow:0 6px 20px #31251904}
+.lab header{height:auto;padding:18px 23px;width:100%;gap:12px;background:linear-gradient(110deg,var(--wash),#fff)}
+.lab h3{font-size:18px;line-height:1.5}
+.lab small{white-space:nowrap;font:12px Arial;color:var(--tone);border:1px solid currentColor;padding:5px 9px;border-radius:20px}
+.flow,.params,.output,.note{margin:20px 24px}
+.flow{display:flex;gap:24px}
+.flow div{position:relative;flex:1;text-align:center;background:#f6f6f3;border-radius:8px;padding:9px 3px;font-size:13px}
+.flow div:last-child{background:var(--wash);color:var(--tone);font-weight:bold}
+.flow div+div:before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-20px;color:#86867d}
+.params,.choose,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.params{border-top:1px solid #ecece8;padding-top:18px}
+.choose{gap:6px}
+.lab button{background:white;border:1px solid var(--line);padding:7px 14px;font:inherit;font-size:13px;border-radius:20px;cursor:pointer;color:inherit}
+.lab button:hover{border-color:var(--tone)}
+.lab button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#fff}
+.slider{flex:1;min-width:190px;font-size:13px;gap:8px}
+.slider input{flex:1;min-width:52px;width:80px;accent-color:var(--tone);cursor:ew-resize}
+.slider output{color:var(--tone);font-weight:bold;font-variant-numeric:tabular-nums}
+.note{background:#f7f7f4;padding:12px 16px;border-left:3px solid var(--tone);color:#44443f;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stats div{padding:12px 15px;background:var(--wash);border-radius:9px;font-size:13px}
+.stats b{display:block;font-size:23px;letter-spacing:-.6px;color:var(--tone);font-variant-numeric:tabular-nums;line-height:1.4}
+.row{display:grid;grid-template-columns:105px 1fr 76px;align-items:center;gap:12px;font-size:13px;margin:10px 0}
+.row i{height:13px;background:#f0f0ec;border-radius:3px;overflow:hidden}
+.row em{display:block;height:100%;background:var(--tone);border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.lab svg{display:block;width:100%;height:auto}
+.lab table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:8px;border-bottom:1px solid #e9e9e5}
+.lab th{background:#f6f6f3;color:#595955}
+.lab .hot{color:var(--tone);font-weight:700;background:var(--wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.drawing{background:radial-gradient(#0001 .8px,transparent .9px) 0 0/12px 12px,#fafaf8;border-radius:10px}
+.report{padding:14px 18px;border:1px dashed #c9c9c2;border-radius:8px}
+.report b{color:var(--tone)}
+.lab h4{margin:10px 0 6px;font-size:14px}
+.lab+dl{background:none;padding:0;margin-top:12px}
+.lab+dl div{padding:14px 0}
+aside .guide{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@media(max-width:620px){
+.lab header{padding:14px}.lab h3{font-size:16px}.lab small{font-size:11px;padding:4px 7px}
+.flow,.params,.output,.note{margin:15px 13px}.flow{gap:16px}.flow div{font-size:12px;display:grid;align-items:center;line-height:1.5}.flow div+div:before{left:-14px}
+.lab button{padding:6px 9px;font-size:12px}.lab th,.lab td{padding:6px 3px;font-size:12px}
+.stats{gap:5px}.stats div{padding:9px 5px;font-size:11px}.stats b{font-size:clamp(14px,4.3vw,20px)}
+.row{grid-template-columns:77px 1fr 59px;gap:6px;font-size:12px}.split{grid-template-columns:1fr;gap:10px}
+.slider{min-width:100%}.note{padding:10px}.lab .report{font-size:13px}
+}
+@media print{.lab{break-inside:avoid}.lab *{print-color-adjust:exact}section{break-inside:auto}}
 </style></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="index.html#work">← 全部项目</a><a href="index.html#career">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
 <main><div class="hero"><div><small>02 / TikTok LIVE　·　2020.03 — 2025.12</small><h1>拆解全球直播的收入与成本</h1><p>我在字节跳动从零组建了 8 人数据科学团队。我们从送礼和连麦两种行为入手，分别追踪付费体验和资源消耗，再把反复用到的分析方法做成工具。</p><br><small>数据分析 · 新加坡</small></div><div class="art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 360 222" style="background:#15151d"><g fill="none" stroke-width="1.3"><path d="M-10 38 C92 -60 113 275 195 100 S295 -50 380 32" stroke="#63f9ef"/><path d="M-10 42 C92 -56 113 271 195 100.88 S295 -46 380 36" stroke="#63f9ef"/><path d="M-10 46 C92 -52 113 267 195 101.76 S295 -42 380 40" stroke="#63f9ef"/><path d="M-10 50 C92 -48 113 263 195 102.64 S295 -38 380 44" stroke="#63f9ef"/><path d="M-10 54 C92 -44 113 259 195 103.52 S295 -34 380 48" stroke="#63f9ef"/><path d="M-10 58 C92 -40 113 255 195 104.4 S295 -30 380 52" stroke="#63f9ef"/><path d="M-10 62 C92 -36 113 251 195 105.28 S295 -26 380 56" stroke="#63f9ef"/><path d="M-10 66 C92 -32 113 247 195 106.16 S295 -22 380 60" stroke="#63f9ef"/><path d="M-10 70 C92 -28 113 243 195 107.04 S295 -18 380 64" stroke="#63f9ef"/><path d="M-10 74 C92 -24 113 239 195 107.92 S295 -14 380 68" stroke="#63f9ef"/><path d="M-10 78 C92 -20 113 235 195 108.8 S295 -10 380 72" stroke="#63f9ef"/><path d="M-10 82 C92 -16 113 231 195 109.68 S295 -6 380 76" stroke="#63f9ef"/><path d="M-10 86 C92 -12 113 227 195 110.56 S295 -2 380 80" stroke="#63f9ef"/><path d="M-10 90 C92 -8 113 223 195 111.44 S295 2 380 84" stroke="#63f9ef"/><path d="M-10 94 C92 -4 113 219 195 112.32 S295 6 380 88" stroke="#63f9ef"/><path d="M-10 98 C92 0 113 215 195 113.2 S295 10 380 92" stroke="#63f9ef"/><path d="M-10 102 C92 4 113 211 195 114.08 S295 14 380 96" stroke="#63f9ef"/><path d="M-10 106 C92 8 113 207 195 114.96000000000001 S295 18 380 100" stroke="#63f9ef"/><path d="M-10 110 C92 12 113 203 195 115.84 S295 22 380 104" stroke="#63f9ef"/><path d="M-10 114 C92 16 113 199 195 116.72 S295 26 380 108" stroke="#63f9ef"/><path d="M-10 118 C92 20 113 195 195 117.6 S295 30 380 112" stroke="#63f9ef"/><path d="M-10 122 C92 24 113 191 195 118.48 S295 34 380 116" stroke="#63f9ef"/><path d="M-10 126 C92 28 113 187 195 119.36 S295 38 380 120" stroke="#63f9ef"/><path d="M-10 130 C92 32 113 183 195 120.24 S295 42 380 124" stroke="#63f9ef"/><path d="M-10 134 C92 36 113 179 195 121.12 S295 46 380 128" stroke="#ff4269"/><path d="M-10 138 C92 40 113 175 195 122 S295 50 380 132" stroke="#ff4269"/><path d="M-10 142 C92 44 113 171 195 122.88 S295 54 380 136" stroke="#ff4269"/><path d="M-10 146 C92 48 113 167 195 123.76 S295 58 380 140" stroke="#ff4269"/><path d="M-10 150 C92 52 113 163 195 124.64 S295 62 380 144" stroke="#ff4269"/><path d="M-10 154 C92 56 113 159 195 125.52 S295 66 380 148" stroke="#ff4269"/><path d="M-10 158 C92 60 113 155 195 126.4 S295 70 380 152" stroke="#ff4269"/><path d="M-10 162 C92 64 113 151 195 127.28 S295 74 380 156" stroke="#ff4269"/><path d="M-10 166 C92 68 113 147 195 128.16 S295 78 380 160" stroke="#ff4269"/><path d="M-10 170 C92 72 113 143 195 129.04 S295 82 380 164" stroke="#ff4269"/><path d="M-10 174 C92 76 113 139 195 129.92000000000002 S295 86 380 168" stroke="#ff4269"/><path d="M-10 178 C92 80 113 135 195 130.8 S295 90 380 172" stroke="#ff4269"/><path d="M-10 182 C92 84 113 131 195 131.68 S295 94 380 176" stroke="#ff4269"/><path d="M-10 186 C92 88 113 127 195 132.56 S295 98 380 180" stroke="#ff4269"/><path d="M-10 190 C92 92 113 123 195 133.44 S295 102 380 184" stroke="#ff4269"/><path d="M-10 194 C92 96 113 119 195 134.32 S295 106 380 188" stroke="#ff4269"/><path d="M-10 198 C92 100 113 115 195 135.2 S295 110 380 192" stroke="#ff4269"/><path d="M-10 202 C92 104 113 111 195 136.07999999999998 S295 114 380 196" stroke="#ff4269"/><path d="M-10 206 C92 108 113 107 195 136.96 S295 118 380 200" stroke="#ff4269"/><path d="M-10 210 C92 112 113 103 195 137.84 S295 122 380 204" stroke="#ff4269"/><path d="M-10 214 C92 116 113 99 195 138.72 S295 126 380 208" stroke="#ff4269"/><path d="M-10 218 C92 120 113 95 195 139.6 S295 130 380 212" stroke="#ff4269"/><path d="M-10 222 C92 124 113 91 195 140.48 S295 134 380 216" stroke="#ff4269"/><path d="M-10 226 C92 128 113 87 195 141.36 S295 138 380 220" stroke="#ff4269"/><path d="M-10 230 C92 132 113 83 195 142.24 S295 142 380 224" stroke="#ff4269"/></g></svg></div></div>
-<div class="metrics"><div><strong>1,000 万+</strong><span>营收专项收益（美元）</span></div><div><strong>10%</strong><span>单位成本年化降幅</span></div><div><strong>50+</strong><span>Agent 服务分析师（人）</span></div></div><div class="body"><aside><b>阶段与产物</b><a href="#stage-1"><span>01</span>指标与实验体系</a><a href="#stage-2"><span>02</span>2022 年营收缺陷治理</a><a href="#stage-3"><span>03</span>全球直播成本治理</a><a href="#stage-4"><span>04</span>分析与运营 Agent</a></aside><div>
+<div class="metrics"><div><strong>1,000 万+</strong><span>营收专项收益（美元）</span></div><div><strong>10%</strong><span>单位成本年化降幅</span></div><div><strong>50+</strong><span>Agent 服务分析师（人）</span></div></div><div class="body"><aside><b>阶段与产物</b><a href="#stage-1"><span>01</span>指标与实验体系</a><a href="#stage-2"><span>02</span>2022 年营收缺陷治理</a><a href="#stage-3"><span>03</span>全球直播成本治理</a><a href="#stage-4"><span>04</span>分析与运营 Agent</a><p class="guide">各阶段均可交互。演示采用虚构样本，项目实绩见页首与产物说明。</p></aside><div>
 <section id="stage-1"><small>STAGE 01 / 04</small><h2>指标与实验体系</h2><p>要判断一次产品调整有没有效果，先要让运营、算法和数仓团队用同一套定义回答问题。</p><dl><div><dt>直播指标体系</dt><dd>按营收、用户体验和流媒体成本组织指标，将送礼体验与每付费用户平均收入（ARPPU）关联。</dd></div><div><dt>用户分层与策略方案</dt><dd>建立用户画像，按人群设计差异化充值与送礼体验，分别观察付费变化。</dd></div><div><dt>实验评估框架</dt><dd>设计 A/B 实验。遇到无法随机分组的策略，通过双重差分（DID）、倾向性评分等方法评估收益。</dd></div></dl></section>
 <section id="stage-2"><small>STAGE 02 / 04</small><h2>2022 年营收缺陷治理</h2><p>当付费指标出现异常时，需要先找到用户在哪个环节遇到了问题。</p><dl><div><dt>异常归因分析</dt><dd>对照送礼体验和 ARPPU 的变化，结合用户分层识别受影响的人群，追查线上缺陷。</dd></div><div><dt>专项治理与收益评估</dt><dd>我发起并推动年度专项，跟进问题修复并评估收益，累计超过 1,000 万美元。</dd></div></dl></section>
 <section id="stage-3"><small>STAGE 03 / 04</small><h2>全球直播成本治理</h2><p>在持续三年的优化工作中，我于 2025 年上半年负责成本数据基建与治理项目，把一场连麦关联到数据中心的账单。</p><dl><div><dt>资源归因模型</dt><dd>将用户、主播、直播间三个业务维度与服务、带宽、内容分发三个资源维度关联，定位开销来源。</dd></div><div><dt>预算与结算体系</dt><dd>贯通预算编制、执行监控和成本结算。发现异常后，沿服务链路追查消耗并提出优化方案。</dd></div><div><dt>策略验证与成本评估</dt><dd>用实验核算节省的费用。单位成本年化下降 10%，三年后与抖音直播持平，连麦成本竞争力达到行业第一。</dd></div></dl></section>
@@ -53,4 +102,61 @@ const current=stages.filter(s=>s.getBoundingClientRect().top<innerHeight*.35).le
 links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)))
 }
 addEventListener('scroll',highlight,{passive:true});highlight()
+
+const digits=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+const bars=(rows,limit=Math.max(...rows.map(r=>r[1])))=>rows.map(([name,v,label,opacity=1])=>`<div class="row"><span>${name}</span><i><em style="width:${Math.min(100,100*v/(limit||1))}%;opacity:${opacity}"></em></i><b>${label??digits(v)}</b></div>`).join('');
+function table(head,rows,highlight=-1){
+return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight===i?'hot':'')+'">'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const split=(a,b)=>'<div class="split"><div>'+a+'</div><div>'+b+'</div></div>';
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const report=(a,b)=>`<div class="report"><b>${a}</b><p>${b}</p></div>`;
+const choice=(name,...opts)=>({name,opts,value:0});
+const slider=(name,value,min,max,unit,step=1)=>({name,value,min,max,unit,step});
+function demo(n,title,flow,controls,render){
+ const el=document.createElement('div');el.className='lab';
+ const panel=stages[n-1];panel.querySelector('dl').before(el);
+ el.innerHTML=`<header><h3>${title}</h3><small>模拟数据</small></header><div class="flow">${flow.map(x=>'<div>'+x+'</div>').join('')}</div><div class="params"></div><div class="output"></div><p class="note" aria-live="polite"></p>`;
+ const update=()=>{
+ const [html,note]=render(...controls.map(c=>c.value));
+ el.querySelector('.output').innerHTML=html;
+ el.querySelector('.note').textContent=note
+ };
+ controls.forEach(c=>{
+ const group=document.createElement(c.opts?'div':'label');
+ el.querySelector('.params').append(group);
+ if(c.opts){
+ group.className='choose';group.setAttribute('role','group');group.setAttribute('aria-label',c.name);
+ c.opts.forEach((opt,i)=>{
+ const b=document.createElement('button');b.textContent=opt;b.setAttribute('aria-pressed',i===c.value);
+ b.onclick=()=>{c.value=i;[...group.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));update()};
+ group.append(b)
+ })
+ }else{
+ group.className='slider';group.innerHTML=`${c.name}<input aria-label="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><output>${c.value}${c.unit}</output>`;
+ group.querySelector('input').oninput=e=>{c.value=+e.target.value;group.querySelector('output').textContent=c.value+c.unit;update()}
+ }
+ });
+ update()
+}
+
+demo(1,'送礼策略 A/B 实验',['用户分层','随机分组','送礼收入','效果评估'],[choice('用户层','全部用户','新用户','老用户'),slider('实验组成功率',96,80,100,'%')],(i,r)=>{
+const groups=[[2000,4,90],[1000,12,95]],selected=i?[groups[i-1]]:groups;
+const money=rate=>selected.reduce((s,[n,a,b])=>s+n*a*(rate??b)/100,0);
+const n=selected.reduce((s,g)=>s+g[0],0),a=money(),b=money(r),lift=100*(b/a-1);
+return [stats([digits(n),'每组付费用户'],['$'+digits(b/n),'实验组 ARPPU'],[(lift>0?'+':'')+lift.toFixed(1)+'%','相对变化'])+bars([['对照组收入',a,'$'+digits(a),.5],['实验组收入',b,'$'+digits(b)]],money(100))+table(['分层','每组人数','人均尝试额','对照成功率'],selected.map(([n,a,b])=>[n===2000?'新用户':'老用户',digits(n),'$'+a,b+'%'])),`假设付费人数固定，收入按尝试金额 × 成功率估算。实验组比对照组${b>=a?'多':'少'} $${digits(Math.abs(b-a))}。此处只比较点估计，未检验统计显著性。`]});
+demo(2,'定位送礼链路的收入损失',['发起送礼','余额校验','扣款','礼物送达'],[choice('故障位置','校验异常','扣款失败','送达超时'),slider('额外失败率',12,0,30,'%')],(i,r)=>{
+const base=[10000,9800,9600,9500],actual=base.map((x,j)=>j>i?Math.round(x*(1-r/100)):x);
+const lost=9500-actual[3],names=['发起送礼','余额校验','扣款','礼物送达'];
+return [bars(names.map((name,j)=>[name,actual[j],digits(actual[j]),j===i+1?1:.45]))+table(['环节','正常通过','当前通过','减少'],names.slice(1).map((name,j)=>[name,digits(base[j+1]),digits(actual[j+1]),digits(base[j+1]-actual[j+1])]),r?i:-1)+stats([digits(lost),'少送达（笔）'],['$5','单笔金额'],['$'+digits(lost*5),'估计受影响金额']),r?`从「${names[i+1]}」开始偏离基线。假定后续转化比例不变，按未送达订单的票面金额估算，实际收入还需核对退款和补发。`:'各环节与基线一致，未观察到额外损失。']});
+demo(3,'一次连麦的成本归因',['连麦时长','带宽用量','资源账单','单位成本'],[slider('连麦时长',2000,100,5000,' 小时',100),slider('码率降幅',20,0,50,'%')],(h,r)=>{
+const gb=h*2*3600/8000,net=gb*.08,cdn=gb*.03,service=h*.04,k=1-r/100,a=net+cdn+service,b=(net+cdn)*k+service;
+return [stats([digits(gb*k)+' GB','优化后流量'],['$'+digits(a-b),'节省费用'],[(100*(1-b/a)).toFixed(1)+'%','单位成本降幅'])+bars([['优化前总额',a,'$'+digits(a),.4],['优化后总额',b,'$'+digits(b)]])+table(['资源','计费假设','优化前','优化后'],[['带宽','$0.08/GB',digits(net),digits(net*k)],['内容分发','$0.03/GB',digits(cdn),digits(cdn*k)],['计算服务','$0.04/h',digits(service),digits(service)]]),`以单路 2 Mbps 为基准，降低码率只影响流量费用。每小时成本从 $${(a/h).toFixed(3)} 降至 $${(b/h).toFixed(3)}。实际决策还要验证清晰度和卡顿。`]});
+demo(4,'分析 Agent 如何生成报告？',['选择问题','查指标库','生成草稿','人工复核'],[choice('分析任务','实验分析','运营问答','反馈归类'),choice('复核动作','待复核','通过','退回')],(i,r)=>{
+const [q,metric,rows,answer]=[
+['新策略的付费表现如何？','付费金额 ÷ 付费人数',[['对照组','$5.00'],['实验组','$5.25']],'实验组 ARPPU 高 5%。建议补充样本量与置信区间后再决定是否上线。'],
+['昨天哪类资源花费最多？','按资源类型汇总昨日费用',[['带宽','$180'],['分发','$65'],['计算','$50']],'带宽占总支出约 61%，建议先核对峰值流量与码率。'],
+['送礼反馈主要集中在哪？','按问题标签去重计数',[['延迟','36 条'],['扣款','9 条'],['其他','5 条']],'50 条反馈中有 72% 与延迟有关，建议核查送达耗时。']][i];
+return [report(q,'查询口径 · '+metric)+'<br>'+split(table(['查询结果','指标值'],rows),report(['报告草稿','已复核','待补充'][r],answer)),['演示按预设规则生成草稿。请复核指标定义与证据，再选择通过或退回。','已模拟确认结论。复核通过仅代表报告可交付，不会执行上线操作。','已模拟退回。下一步补充时间范围、样本明细和异常说明。'][r]]})
+
 </script></body></html>

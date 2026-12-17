@@ -17,6 +17,13 @@
 .inlineHead{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
 .inline .case{padding:24px 0;margin:22px 0;border-block:1px solid var(--line)}.inline .case h2{font-size:26px}.inline .case p+p{margin-top:10px}
 @media(max-width:730px){.inline{order:0;margin-top:-16px}.inline .case h2{font-size:21px}.controls{gap:4px}.controls button{width:32px;height:32px}#caption{font-size:11px}}
+
+#caption{display:block;font:inherit}#caption canvas{cursor:pointer;aspect-ratio:1.39;object-fit:contain}#caption canvas:active{cursor:grabbing}
+.jump,.direct{display:flex;align-items:center;gap:10px}.jump{justify-content:space-between;margin:0 4%;padding:12px 0 16px;border-bottom:1px solid var(--line)}
+.jump b{display:block;font-size:18px;line-height:1.4}.jump small{font-size:12px;color:var(--accent);display:block;margin-bottom:5px}
+.cta{white-space:nowrap;font-size:13px;font-weight:bold;color:var(--accent)}figcaption{margin:12px 4% 0;gap:6px}.direct{gap:17px;letter-spacing:0;font:13px Arial}.direct a{padding:6px 0;border-bottom:2px solid transparent}.direct .current{font-weight:600;color:var(--accent);border-color:currentColor}
+@media(max-width:1000px){.jump,figcaption{margin-inline:0}.direct{gap:9px;font-size:12px}.jump b{font-size:15px}.controls{gap:3px}.controls button{width:30px;height:30px}}
+@media(max-width:380px){.jump b{font-size:14px}.cta{font-size:12px}.jump small{font-size:11px}.direct{gap:7px;font-size:11px}}
 </style></head>
 <body id="top">
 <header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="#work">项目作品</a><a href="#career">职业经历</a><a class="pill" href="#contact">联系我 ↗</a></nav></header>
@@ -27,7 +34,9 @@
 <p class="intro">我在傲基带队成立了傲朔科技，用 AI 把家具设计方案变成工厂能用的图纸。此前在 TikTok LIVE 做营收分析与成本治理，在百度做搜索大数据和推荐算法。</p>
 <div class="actions"><a class="primary" href="#work">查看项目<span>↓</span></a><button onclick="window.print()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>打印 / 保存简历</button></div>
 <p class="print">深圳 · 497129621@qq.com · helinyoung.github.io</p></div>
-<figure><canvas aria-label="可拖动旋转的家具点云示意图"></canvas><figcaption><a id="caption" href="aoshuo.html">01 / 傲朔 · 家具设计 ↗</a><div class="controls"><button id="pause" aria-label="暂停轮播">Ⅱ</button><button aria-label="上一幅作品示意图" onclick="show(-1)">←</button><button aria-label="下一幅作品示意图" onclick="show(1)">→</button></div></figcaption></figure></section>
+<figure aria-label="项目轮播">
+<a id="caption" href="aoshuo.html" draggable="false"><canvas aria-hidden="true"></canvas><span class="jump"><span><small id="byline">01 / 03 · 傲朔科技</small><b id="topic">从设计草图到工厂生产</b></span><span class="cta">查看项目 ↗</span></span></a>
+<figcaption><div class="direct"><a href="aoshuo.html">傲朔</a><a href="live.html">TikTok LIVE</a><a href="search.html">百度</a></div><div class="controls"><button id="pause" aria-label="暂停轮播">Ⅱ</button><button aria-label="上一个项目" onclick="show(-1)">←</button><button aria-label="下一个项目" onclick="show(1)">→</button></div></figcaption></figure></section>
 <section id="work"><div class="heading"><h2>精选项目</h2><small>SELECTED WORK &nbsp; / &nbsp; 01–03</small></div><div class="projects">
 <button class="card" data-case="aoshuo"><span class="art" id="cad"></span><small>01　/　傲朔科技　·　2026</small><h3>从设计草图到工厂生产</h3><p>让 AI 参与家具选品、设计和工程制图，累计生成 200 多款方案，节省 40% 人工时间。</p><span class="more">阅读项目 ↗</span></button>
 <button class="card" data-case="live"><span class="art" id="wave"></span><small>02　/　TikTok LIVE　·　2020–2025</small><h3>拆解全球直播的收入与成本</h3><p>从送礼异常追到营收损失，从连麦行为追到带宽账单，推动直播单位成本年化下降 10%。</p><span class="more">阅读项目 ↗</span></button>
@@ -133,11 +142,13 @@ function draw(){
  }else{
  for(let i=0;i<440;i++){let a=i*2.4,b=Math.acos(1-i/220),[x,y,d]=project(174*cos(a)*sin(b),174*cos(b),174*sin(a)*sin(b));ctx.globalAlpha=.55+d/400;ctx.fillStyle='#224edb';ctx.beginPath();ctx.arc(x,y,3+d/110,0,2*PI);ctx.fill();ctx.strokeStyle='#3057de69';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x*.35,y*.35);ctx.stroke()}ctx.globalAlpha=1;
  }}
-const banner=$('caption'),pause=$('pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),figure=cv.parentElement;
+const banner=$('caption'),pause=$('pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),figure=cv.closest("figure");
 let playing=!reduce.matches,visible=false,timer,elapsed=0,last=0,drag=0;
 function updateMode(){
- const name=['傲朔 · 家具设计','TikTok LIVE · 直播信号','百度 · 兴趣网络'][mode];
- banner.textContent='0'+(mode+1)+' / '+name+' ↗';
+ const name=['傲朔科技','字节跳动 · TikTok LIVE','百度搜索'][mode];
+ $('byline').textContent='0'+(mode+1)+' / 03 · '+name;
+ $('topic').textContent=cards[mode].querySelector('h3').textContent;
+ document.querySelectorAll('.direct a').forEach((a,i)=>a.classList.toggle('current',i===mode));
  banner.href=cards[mode].dataset.case+'.html';
  cv.setAttribute('aria-label',name+'，拖动旋转，点击查看项目');
 }
@@ -162,10 +173,12 @@ pause.onclick=()=>{playing=!playing;refresh()};
 reduce.onchange=()=>{playing=!reduce.matches;refresh()};
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(figure);
 document.addEventListener('visibilitychange',refresh);
-banner.onmouseenter=banner.onmouseleave=banner.onfocus=banner.onblur=refresh;
+banner.onmouseenter=banner.onmouseleave=refresh;
+banner.onfocus=()=>queueMicrotask(refresh);
+banner.onblur=()=>queueMicrotask(refresh);
 cv.onpointerdown=e=>{if(e.button!==0)return;drag=0;start=e.clientX;cv.setPointerCapture(e.pointerId);refresh()};
 cv.onpointermove=e=>{if(start!==null){drag+=abs(e.clientX-start);angle+=(e.clientX-start)*.011;start=e.clientX;draw()}};
 cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>{start=null;refresh()};
-cv.onclick=()=>{if(drag<6)location.href=banner.href};
+banner.onclick=e=>{if(e.target===cv&&drag>=6)e.preventDefault();drag=0};
 updateMode();refresh();new ResizeObserver(draw).observe(cv);draw();
 </script></body></html>
