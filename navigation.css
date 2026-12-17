@@ -1,0 +1,39 @@
+html{scroll-padding-top:104px}
+body>.sitebar{position:sticky;top:0;z-index:20;width:100%;height:auto;margin:0;background:#fafaf7f7;backdrop-filter:blur(16px);border-bottom:1px solid #deded9;display:block;padding:0;color:#1c1c1a}
+.shell,.sitebar nav,.navgroup,.sitelogo,.navitems a,.joblinks,.crumbs{display:flex;align-items:center}
+.shell{width:min(1140px,89%);margin:auto;height:76px;justify-content:space-between}
+.sitelogo{font:bold 20px Arial,sans-serif;gap:10px;letter-spacing:-.7px}
+.sitelogo svg{width:34px}
+.sitebar nav{position:relative;width:auto;gap:32px;font:14px/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.sitebar nav a,.sitebar nav a:last-child{display:block;white-space:nowrap;color:inherit}
+.sitebar .contact{border:1px solid #bebeb9;border-radius:26px;padding:8px 17px}
+.sitebar nav a:hover,.sitebar nav a[aria-current],.navgroup:focus-within button,.sitebar button[aria-expanded=true],.sitebar a:hover,.crumbs a:hover,.joblinks a:hover{color:#c64319}
+.navgroup{position:relative;padding:10px 0}
+.sitebar button{cursor:pointer;display:grid;place-items:center;border:none;background:none;color:inherit;width:25px;height:28px;margin-right:-6px;padding:0}
+.sitebar button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.sitebar button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.navitems{position:absolute;right:-18px;top:100%;width:314px;max-height:calc(100dvh - 120px);overflow:auto;background:#fff;box-shadow:0 16px 42px #24241917;border:1px solid #e4e4df;border-radius:15px;padding:7px}
+.sitebar .navitems a,.sitebar .navitems a:last-child{display:flex;justify-content:space-between;gap:8px;border-radius:9px;padding:12px 11px}
+.navitems a:hover,.navitems a:focus-visible{background:#f6f6f2}
+.navitems span{font-size:12px;color:#72726b}
+.sitebar .navitems a:last-child{border-top:1px solid #e4e4df;color:#c64319;border-radius:0;margin-top:4px}
+.joblinks{flex-wrap:wrap;gap:7px;margin-top:17px}
+.joblinks a{font-size:13px;background:white;border:1px solid #dfdfd8;border-radius:20px;padding:5px 12px}
+.joblinks a:after{content:' ↗';color:#c64319}
+.crumbs{padding-top:24px;color:#65655f;font-size:13px;gap:11px;flex-wrap:wrap}
+.crumbs~.hero{padding-top:38px}
+.body aside{top:105px;max-height:calc(100dvh - 125px);overflow-y:auto}
+.casejump{font-size:14px;color:#c64319;display:inline-block;padding-top:12px;font-weight:600}
+#career article:target h3{color:#c64319}
+@media(max-width:800px){
+.shell{width:90%;height:68px}.sitebar nav{gap:17px}.sitelogo{font-size:17px;gap:6px}.sitelogo svg{width:29px}.sitebar nav{font-size:13px}.body aside{max-height:none;overflow:visible}.navgroup{position:static}.navitems{right:0}
+}
+@media(max-width:620px){
+html{scroll-padding-top:116px}.shell{height:auto;display:block;position:relative;padding-top:14px}.sitebar nav{position:static;justify-content:space-between;width:100%;font-size:14px;gap:0;padding-top:5px}.sitebar .contact{position:absolute;right:0;top:13px;font-size:13px;padding:5px 13px}.navitems{width:100%;top:100%;font-size:13px}.sitebar .navitems a{padding-inline:8px}.navitems span{font-size:11px}.sitebar button{width:30px;height:30px}.crumbs{gap:7px;font-size:12px}.crumbs~.hero{padding-top:24px}.navgroup{padding:8px 0}.joblinks a{font-size:12px}
+}
+@media print{body>.sitebar,.joblinks,.crumbs,.casejump{display:none!important}}
+.card-body{display:flex;flex:1;flex-direction:column}
+.card .more{align-self:flex-start;padding:6px 0;text-align:left}
+.card .more:hover{text-decoration:underline}
+@media(max-width:800px){.body aside{padding:0 0 20px}}
+@media(max-width:480px){.metrics div{padding-left:6%}.metrics strong{font-size:clamp(14px,4.25vw,20px);letter-spacing:-.5px}.metrics span{font-size:11px}}

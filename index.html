@@ -43,50 +43,33 @@
 
 .careerlink{color:var(--accent);display:inline-block;margin-top:8px;font-size:14px}@media print{.careerlink{display:none}}
 
-body>header{position:relative;z-index:5}
-.project-nav{position:relative;--highlight:var(--accent,var(--tone))}
-.project-nav button{display:flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;background:none;border:0;padding:7px 0;font:inherit;cursor:pointer}
-.project-nav button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.project-nav button[aria-expanded=true]{color:var(--highlight)}
-.project-nav button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
-#project-list{position:absolute;top:100%;right:-14px;padding-top:9px;width:310px;max-width:100%}
-@media(min-width:801px){#project-list{max-width:none}}
-#project-list>div{background:#fff;border:1px solid var(--line);box-shadow:0 16px 42px #24241916;border-radius:15px;padding:6px}
-#project-list a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
-#project-list a:hover,#project-list a:focus-visible{color:var(--highlight);background:#f6f6f2}
-#project-list img{width:34px;height:34px;object-fit:contain;border-radius:9px;flex:none}
-#project-list .music{background:#111119;padding:2px;width:40px;height:30px;margin-inline:-3px}
-#project-list small{display:block;font:12px/1.6 Arial,sans-serif;color:#696964;letter-spacing:0}
-#project-list .all{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;margin:3px 6px 0;padding:11px 7px 7px;color:var(--highlight);font-size:13px}
-@media(max-width:800px){.project-nav{position:static}#project-list{top:calc(100% - 7px);right:0}body>header nav{font-size:13px}}
-@media(max-width:480px){body>header nav{font-size:clamp(12px,3.55vw,14px);gap:6px}#project-list{width:100%}body>header .logo{flex-shrink:0}}
-@media print{.project-nav{display:none}}
-@media(min-width:1051px){.projects{grid-template-columns:repeat(4,1fr)}.card h3{font-size:19px}.card p{font-size:14px}}@media(min-width:731px) and (max-width:1050px){.projects{grid-template-columns:repeat(2,1fr)}.inline{order:0}}.card{display:flex;flex-direction:column;align-items:stretch}.card p{flex:1}.card .art{flex-shrink:0}@media print{.paper .case{padding:13px 0}} #project-list>div{max-height:calc(100dvh - 132px);overflow:auto}#project-list a{padding:9px 12px} #project-list .all{font-size:14px}@media print{.paper .case{padding:14px 0;border-top:1px solid #ccc}.case p,article p,details p,.intro{font-size:10.5pt;line-height:1.7}.print h2{margin:14px 0 8px}.print a{text-decoration:underline}} </style></head>
+
+@media(min-width:1051px){.projects{grid-template-columns:repeat(4,1fr)}.card h3{font-size:19px}.card p{font-size:14px}}@media(min-width:731px) and (max-width:1050px){.projects{grid-template-columns:repeat(2,1fr)}.inline{order:0}}.card{display:flex;flex-direction:column;align-items:stretch}.card p{flex:1}.card .art{flex-shrink:0}@media print{.paper .case{padding:13px 0}} @media print{.paper .case{padding:14px 0;border-top:1px solid #ccc}.case p,article p,details p,.intro{font-size:10.5pt;line-height:1.7}.print h2{margin:14px 0 8px}.print a{text-decoration:underline}} @media print{.toolset{display:none!important}article{padding:9px 0}article p,details p{font-size:9.5pt;line-height:1.55}}</style><link rel="stylesheet" href="navigation.css"></head>
 <body id="top">
-<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><a href="aoshuo.html">傲朔科技</a><a href="live.html">字节跳动</a><a href="search.html">百度搜索</a><div class="project-nav"><button type="button" aria-expanded="false" aria-controls="project-list">精选项目</button><div id="project-list" hidden><div><a href="fps.html"><span style="color:#817b74;font:13px monospace">01</span><span><small>TikTok LIVE</small>开播帧率从 18 到 24+</span></a><a href="aoshuo.html"><span style="color:#817b74;font:13px monospace">02</span><span><small>傲朔科技</small>从设计草图到工厂生产</span></a><a href="cost.html"><span style="color:#817b74;font:13px monospace">03</span><span><small>TikTok LIVE</small>全球直播成本治理</span></a><a href="agent.html"><span style="color:#817b74;font:13px monospace">04</span><span><small>TikTok LIVE</small>数据分析 Agent</span></a><a class="all" href="projects.html">全部项目与专题 · 20<span>→</span></a></div></div></div><a class="pill" href="#contact">联系我 ↗</a></nav></header>
+<header class="sitebar"><div class="shell"><a class="sitelogo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav aria-label="主导航"><a data-nav="home" href="index.html">首页</a><div class="navgroup"><a data-nav="career" href="index.html#career">职业经历</a><button aria-label="展开职业经历菜单" aria-expanded="false" aria-controls="career-list"></button><div class="navitems" id="career-list" hidden><a href="index.html#job-aukey">傲基 · 傲朔科技<span>2026 — 至今</span></a><a href="index.html#job-bytedance">字节跳动<span>2020 — 2025</span></a><a href="index.html#job-baidu">百度搜索<span>2017 — 2020</span></a><a href="index.html#career">完整时间线<span>→</span></a></div></div><div class="navgroup"><a data-nav="work" href="projects.html">项目作品</a><button aria-label="展开项目作品菜单" aria-expanded="false" aria-controls="work-list"></button><div class="navitems" id="work-list" hidden><a href="fps.html">开播帧率优化<span>字节跳动</span></a><a href="aoshuo.html">AI 家具设计与生产<span>傲朔科技</span></a><a href="cost.html">全球直播成本治理<span>字节跳动</span></a><a href="agent.html">数据分析 Agent<span>字节跳动</span></a><a href="video.html">视频搜索增长<span>百度搜索</span></a><a href="search.html">小说推荐与用户增长<span>百度搜索</span></a><a href="live.html">直播体验与实验科学<span>字节跳动</span></a><a href="projects.html">全部 24 个项目与专题<span>→</span></a></div></div><a class="contact" data-nav="contact" href="index.html#contact">联系我 ↗</a></nav></div></header>
 <main>
 <section class="hero"><div><div class="mono"><i class="dot"></i> SHENZHEN, CN &nbsp; / &nbsp; 深圳</div>
 <h1>杨贺林<span>Kevin Yang</span></h1>
 <p class="role">AI 创新负责人 · 数据科学家</p>
 <p class="intro">我在傲基带队成立了傲朔科技，用 AI 把家具设计方案变成工厂能用的图纸。此前在字节跳动做音视频体验建模和 TikTok 直播数据分析，在百度做搜索大数据和推荐算法。</p>
-<div class="actions"><a class="primary" href="#work">查看项目<span>↓</span></a><button onclick="window.print()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>打印 / 保存简历</button></div>
+<div class="actions"><a class="primary" href="projects.html">全部项目<span>↗</span></a><button onclick="window.print()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>打印 / 保存简历</button></div>
 <p class="print">深圳 · 497129621@qq.com · helinyoung.github.io</p></div>
 <figure aria-label="项目轮播">
 <a id="caption" href="aoshuo.html" draggable="false"><span class="brand" aria-hidden="true"><span class="slide as active"><img src="brand/aoshuo.svg" alt="">傲朔科技</span><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span><span class="slide bd"><img src="brand/baidu.png" alt="百度"><b><svg viewBox="0 0 1024 1024"><path fill="currentColor" transform="translate(0 960) scale(1 -1)" d="M620.702 848.083c-46.389 0-81.116-22.337-102.612-55.752-20.202 35.315-57.99 55.766-111.023 55.766h-338.255v-762.339h317.906c43.448 0 94.683-12.812 105.968-42.358v-0.665c0-0.001 0-0.003 0-0.004 0-11.698 9.488-21.19 21.194-21.19 11.702 0 21.19 9.487 21.194 21.183h0.006c11.282 29.569 62.517 42.396 105.966 42.396h317.904v762.962h-338.25zM386.719 128.104c-44.593 0-275.521 0-275.521 0v677.649h296.715c52.435 0 84.775-35.211 84.775-84.72v-635.276c-28.713 25.194-64.079 40.787-105.968 42.346zM916.566 127.5c0 0-230.926 0-275.519 0-41.889-1.562-77.258-17.169-105.966-42.383v614.601c0 49.553 32.335 105.986 84.773 105.986h296.713v-678.203z"/></svg>小说频道</b></span></span><span class="jump"><span><small id="byline">01 / 03 · 傲朔科技</small><b id="topic">从设计草图到工厂生产</b></span><span class="cta">查看项目 ↗</span></span></a>
-<figcaption><div class="direct"><a href="aoshuo.html">傲朔</a><a href="live.html">TikTok LIVE</a><a href="search.html">百度</a></div><div class="controls"><button id="pause" aria-label="暂停轮播">Ⅱ</button><button aria-label="上一个项目" onclick="show(-1)">←</button><button aria-label="下一个项目" onclick="show(1)">→</button></div></figcaption></figure></section>
-<section id="work"><div class="heading"><h2>精选项目</h2><a class="careerlink" href="projects.html">全部 20 个项目与专题 →</a></div><div class="projects">
-<button class="card" data-case="fps"><span class="art" id="wave"></span><small>01　/　TikTok LIVE</small><h3>开播帧率从 18 到 24+</h3><p>定位主播反馈的卡顿，推动代码解耦和特效优化，开播时长提升 15%。</p><span class="more">阅读项目 ↗</span></button><button class="card" data-case="aoshuo"><span class="art" id="cad"></span><small>02　/　傲朔科技</small><h3>从设计草图到工厂生产</h3><p>把家具系列设计、3D 建模、CAD 和 BOM 衔接起来，累计生成 200 多款方案。</p><span class="more">阅读项目 ↗</span></button><button class="card" data-case="cost"><span class="art" id="roi"></span><small>03　/　TikTok LIVE</small><h3>全球直播成本治理</h3><p>按画质敏感度调整资源投入，支持连麦扩量，每年节省超 5,000 万元。</p><span class="more">阅读项目 ↗</span></button><button class="card" data-case="agent"><span class="art" id="net"></span><small>04　/　TikTok LIVE</small><h3>数据分析 Agent</h3><p>将指标知识库、任务调度和人工复核接入实验分析流程，报告产出效率提升 15%。</p><span class="more">阅读项目 ↗</span></button></div></section>
+<figcaption><div class="direct"><a href="aoshuo.html">傲朔</a><a href="fps.html">TikTok LIVE</a><a href="search.html">百度</a></div><div class="controls"><button id="pause" aria-label="暂停轮播">Ⅱ</button><button aria-label="上一个项目" onclick="show(-1)">←</button><button aria-label="下一个项目" onclick="show(1)">→</button></div></figcaption></figure></section>
+<section id="work"><div class="heading"><h2>精选项目</h2><a class="careerlink" href="projects.html">全部 24 个项目与专题 →</a></div><div class="projects">
+<div class="card" data-case="fps"><a class="card-body" href="fps.html"><span class="art" id="wave"></span><small>01　/　TikTok LIVE</small><h3>开播帧率从 18 到 24+</h3><p>定位主播反馈的卡顿，推动代码解耦和特效优化，开播时长提升 15%。</p></a><button class="more">展开摘要 ↓</button></div><div class="card" data-case="aoshuo"><a class="card-body" href="aoshuo.html"><span class="art" id="cad"></span><small>02　/　傲朔科技</small><h3>从设计草图到工厂生产</h3><p>把家具系列设计、3D 建模、CAD 和 BOM 衔接起来，累计生成 200 多款方案。</p></a><button class="more">展开摘要 ↓</button></div><div class="card" data-case="cost"><a class="card-body" href="cost.html"><span class="art" id="roi"></span><small>03　/　TikTok LIVE</small><h3>全球直播成本治理</h3><p>按画质敏感度调整资源投入，支持连麦扩量，每年节省超 5,000 万元。</p></a><button class="more">展开摘要 ↓</button></div><div class="card" data-case="agent"><a class="card-body" href="agent.html"><span class="art" id="net"></span><small>04　/　TikTok LIVE</small><h3>数据分析 Agent</h3><p>将指标知识库、任务调度和人工复核接入实验分析流程，报告产出效率提升 15%。</p></a><button class="more">展开摘要 ↓</button></div></div></section>
 <section id="career"><div class="heading"><h2>职业经历</h2><small>EXPERIENCE</small></div>
-<article><time>2026.02 — 至今</time><div><h3>傲基科技股份有限公司</h3><small>AI 创新部 · AI 创新负责人 · 深圳</small></div><div><p>负责 AI 业务规划、算法选型和产品落地，带领 25 人团队，围绕跨境家具行业孵化成立傲朔科技。</p><details><summary>产品与商业化</summary><p>深入工厂梳理流程，推进工业设计解决方案商业化，服务 10 多家付费客户，签约金额达百万元人民币。通过引进技术和自主二次开发，一年内落地覆盖 300 多家工厂的工业 SaaS 产品体系。</p></details></div></article>
-<article><time>2020.03 — 2025.12</time><div><h3>字节跳动</h3><small>数据科学 · 抖音与 TikTok</small></div><div><p>2020 年加入字节跳动，参与抖音与 TikTok 业务拆分前的音视频体验分析与建模。2022 年转入 TikTok LIVE，赴新加坡负责开播与进房体验、营收性能、用户画像和策略实验。</p><details><summary>团队与数据科学</summary><p>一年内从零组建 8 人数据科学团队，虚线管理 3 年，交付 30 多个分析项目。搭建涵盖 80 多项核心指标的直播体验体系，主导单次转码准实验评估，转码资源消耗减少 50%。推动 2022 年营收缺陷治理，累计收益超过 1,000 万美元。设计 A/B 实验。对于无法随机分组的业务策略，使用双重差分（DID）、倾向性评分等方法评估效果。整理直播知识库、内容标签、画风分类与 Agent 评估体系。</p></details><a class="careerlink" href="live.html">查看字节完整经历 ↗</a></div></article>
-<article><time>2017.06 — 2020.03</time><div><h3>百度搜索公司</h3><small>UBS · 大数据开发 · 北京</small></div><div><p>搭建覆盖 10 亿搜索用户的实时指标体系，负责手机百度垂类数据挖掘、小说频道冷启动算法和在线推荐，支撑频道日活突破 2,000 万。</p><details><summary>实时计算与数仓</summary><p>自主开发流式计算算子，融合 PC 与移动端的展现、点击数据，实现分钟级告警，异常问题发现效率提升 35%。建设交错排序评估体系，补充 A/B 实验。按用户、活动和内容建设垂类数仓，覆盖百度 30% 的用户和近 50% 的使用时长。</p></details></div></article>
+<article id="job-aukey"><time>2026.02 — 至今</time><div><h3>傲基科技股份有限公司</h3><small>AI 创新部 · AI 创新负责人 · 深圳</small></div><div><p>负责 AI 业务规划、算法选型和产品落地，带领 25 人团队，围绕跨境家具行业孵化成立傲朔科技。</p><div class="joblinks"><a href="aoshuo.html">工业设计</a><a href="aoshuo.html#stage-1">智能选品</a><a href="aoshuo.html#stage-2">工程制图</a><a href="aoshuo.html#stage-3">工业 SaaS</a><a href="aoshuo.html#stage-4">电商素材</a><a href="aoshuo.html#incubator">工厂共创</a></div><details><summary>产品与商业化</summary><p>深入工厂梳理流程，推进工业设计解决方案商业化，服务 10 多家付费客户，签约金额达百万元人民币。通过引进技术和自主二次开发，一年内落地覆盖 300 多家工厂的工业 SaaS 产品体系。</p></details></div></article>
+<article id="job-bytedance"><time>2020.03 — 2025.12</time><div><h3>字节跳动</h3><small>数据科学 · 抖音与 TikTok</small></div><div><p>2020 年加入字节跳动，参与抖音与 TikTok 业务拆分前的音视频体验分析与建模。2022 年转入 TikTok LIVE，赴新加坡负责开播与进房体验、营收性能、用户画像和策略实验。</p><div class="joblinks"><a href="fps.html">开播帧率</a><a href="cost.html">成本治理</a><a href="agent.html">分析 Agent</a><a href="live.html#entry">进房体验</a><a href="live.html#stage-2">营收治理</a><a href="live.html#stage-1">用户画像</a><a href="live.html#transcode">转码准实验</a><a href="live.html#experience">音视频建模</a><a href="live.html#labels">内容标签</a><a href="live.html#stage-4">运营问答</a></div><details><summary>团队与数据科学</summary><p>一年内从零组建 8 人数据科学团队，虚线管理 3 年，交付 30 多个分析项目。搭建涵盖 80 多项核心指标的直播体验体系，主导单次转码准实验评估，转码资源消耗减少 50%。推动 2022 年营收缺陷治理，累计收益超过 1,000 万美元。设计 A/B 实验。对于无法随机分组的业务策略，使用双重差分（DID）、倾向性评分等方法评估效果。整理直播知识库、内容标签、画风分类与 Agent 评估体系。</p></details></div></article>
+<article id="job-baidu"><time>2017.06 — 2020.03</time><div><h3>百度搜索公司</h3><small>UBS · 大数据开发与用户增长 · 北京</small></div><div><p>搭建覆盖 10 亿搜索用户的实时指标体系，负责手机百度垂类数据挖掘、小说频道冷启动算法和在线推荐，支撑频道日活突破 2,000 万。负责的视频搜索项目带来超过 100 万日活增量。</p><div class="joblinks"><a href="video.html">视频搜索</a><a href="video.html#push">热搜推送</a><a href="search.html#stage-3">小说冷启动</a><a href="search.html#roi">小说 ROI</a><a href="search.html#uninstall">卸载分析</a><a href="search.html#stage-1">实时监控</a><a href="search.html#interleave">交错排序</a></div><details><summary>用户增长与留存</summary><p>基于三个月的相似人群对照估算小说用户广告收入增益，设计分群奖励机制。结合卸载日志与调研推动极速版优先级提升，提出一键清理缓存。按搜索行为和用户画像优化短视频推送，点击率从 0.8% 提升到 1.5%。</p></details><details><summary>实时计算与数仓</summary><p>自主开发流式计算算子，融合 PC 与移动端的展现、点击数据，实现分钟级告警，异常问题发现效率提升 35%。建设交错排序评估体系，补充 A/B 实验。按用户、活动和内容建设垂类数仓，覆盖百度 30% 的用户和近 50% 的使用时长。</p></details><details class="toolset"><summary>数据工具与方法</summary><p>用 Hive、Hadoop 和 Spark 处理数据，以 Python 和 scikit-learn 做数据挖掘，用 Excel、Tableau 和 RapidMiner 开发报表。结合 AARRR 增长模型设计用户指标。</p></details></div></article>
 <article><time>2010.09 — 2017.06</time><div><h3>大连理工大学</h3><small>软件工程 · 全日制 · 大连</small></div><p>硕士　2014.06 — 2017.06<br>本科　2010.09 — 2014.06</p></article>
 </section>
 <div class="paper" id="fps"><div class="case"><h2 id="title-fps">开播帧率从 18 到 24+</h2><p>2023 至 2024 年，我担任 TikTok LIVE 开播帧率项目的数据负责人。问卷、线下横评和线上监控指向同一问题：18 fps 的开播画面让主播感到卡顿。</p><h3>沿链路找出瓶颈</h3><p>补齐相机、特效、编码、推流数据，用状态转移矩阵追踪不同设备的改善。推动业务代码解耦与特效优化，最终帧率达到 <b>24+ fps，开播时长提升 15%</b>。</p></div></div>
 <div class="paper" id="aoshuo"><div class="case"><h2 id="title-aoshuo">从设计草图到工厂生产</h2><p>我在傲基带队成立傲朔科技，联合 10 多家工厂，把选品、设计、工程制图和生产交付串联起来。</p><h3>从选品到交付</h3><p>结合市场数据和 50 多项家具行业知识，批量生成选品报告。通过 furni.ai 输出系列方案、3D 模型、CAD 和 BOM，衔接拆单及生产排程。AI 累计生成 <b>200 多款方案，占新品方案的 60%，节省 40% 人工时间</b>。</p><a href="https://myfurniai.com/">傲朔科技官网 ↗</a></div></div>
 <div class="paper" id="cost"><div class="case"><h2 id="title-cost">全球直播成本治理</h2><p>2022 年 6 月起，我负责直播成本治理。分别追踪每分钟成本和每分钟打赏，把连麦行为与数据中心账单关联起来。</p><h3>资源怎样分配更合适？</h3><p>结合画质敏感度与营收标签，按场景调整资源投入。项目每年节省超 5,000 万元，成本下降 15%。另按单位成本核算，年化降幅为 10%。</p></div></div>
 <div class="paper" id="agent"><div class="case"><h2 id="title-agent">数据分析 Agent</h2><p>2025 年上半年，我负责大模型选型、模型优化、指标知识库和任务调度，用 LangChain 编排实验分析步骤，在决策前保留人工复核。</p><h3>交付结果</h3><p>新版系统服务 <b>50 多位分析师</b>，周可视化交付量提升 25%，报告产出效率提升 15%。</p></div></div>
-<div class="print"><h2>更多项目与专题</h2><p>百度小说冷启动与推荐、直播营收缺陷治理、单次转码准实验、搜索实时监控等案例及交互演示可在 <a href="https://helinyoung.github.io/projects.html">helinyoung.github.io/projects.html</a> 查看。</p></div></main>
+<div class="print"><h2>数据工具与方法</h2><p>Hive、Hadoop、Spark、Python、scikit-learn、Excel、Tableau、RapidMiner。熟悉 A/B 实验、交错排序评估与 AARRR 增长模型。</p><h2>更多项目与专题</h2><p>百度视频搜索增长、小说频道 ROI、直播营收缺陷治理、单次转码准实验、搜索实时监控等案例及交互演示可在 <a href="https://helinyoung.github.io/projects.html">helinyoung.github.io/projects.html</a> 查看。</p></div></main>
 <footer id="contact"><div><small>CONTACT / 联系我</small><br><a href="mailto:497129621@qq.com">497129621@qq.com ↗</a></div><a href="https://github.com/HelinYoung">GitHub ↗</a><a href="#top">返回顶部 ↑</a></footer>
 <script>
 const cards=[...document.querySelectorAll('.card')],panel=document.createElement('div');
@@ -94,20 +77,20 @@ panel.className='inline';panel.id='project-detail';panel.hidden=true;
 let openCard;
 function closeCase(focus){
  if(!openCard)return;
- openCard.setAttribute('aria-expanded','false');
- openCard.querySelector('.more').textContent='阅读项目 ↗';
+ openCard.querySelector('.more').setAttribute('aria-expanded','false');
+ openCard.querySelector('.more').textContent='展开摘要 ↓';
  panel.hidden=true;
- if(focus){openCard.focus({preventScroll:true});openCard.scrollIntoView({block:'center'})}
+ if(focus){openCard.querySelector('.more').focus({preventScroll:true});openCard.scrollIntoView({block:'center'})}
  openCard=null;
 }
 cards.forEach(b=>{
- b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',panel.id);
- b.onclick=()=>{
+ b.querySelector('.more').setAttribute('aria-expanded','false');b.querySelector('.more').setAttribute('aria-controls',panel.id);
+ b.querySelector('.more').onclick=()=>{
  if(openCard===b)return closeCase(true);
  closeCase(false);openCard=b;
- b.setAttribute('aria-expanded','true');b.querySelector('.more').textContent='收起项目 ↑';
+ b.querySelector('.more').setAttribute('aria-expanded','true');b.querySelector('.more').textContent='收起项目 ↑';
  const id=b.dataset.case,source=document.getElementById(id),dest=id;
- (matchMedia("(min-width:731px) and (max-width:1050px)").matches?cards[Math.floor(cards.indexOf(b)/2)*2+1]:b).after(panel);panel.innerHTML='<div class="inlineHead"><a href="'+dest+'.html">查看项目详情 ↗</a><button>收起 ↑</button></div>'+source.querySelector('.case').outerHTML+'<div class="inlineHead"><a href="'+dest+'.html">进入项目详情 ↗</a><button>收起 ↑</button></div>';
+ (matchMedia("(min-width:731px) and (max-width:1050px)").matches?cards[Math.floor(cards.indexOf(b)/2)*2+1]:b).after(panel);panel.innerHTML='<div class="inlineHead"><a href="'+dest+'.html">进入完整案例 ↗</a><button>收起 ↑</button></div>'+source.querySelector('.case').outerHTML+'<div class="inlineHead"><a href="'+dest+'.html">进入项目详情 ↗</a><button>收起 ↑</button></div>';
  panel.querySelector('h2').removeAttribute('id');
  panel.querySelectorAll('button').forEach(btn=>btn.onclick=()=>closeCase(true));
  panel.hidden=false;panel.tabIndex=-1;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});
@@ -133,10 +116,10 @@ let mode=0,playing=!reduce.matches,visible=false,timer,start=null,drag=0;
 function show(dir){
  mode=(mode+dir+3)%3;
  $('byline').textContent='0'+(mode+1)+' / 03 · '+['傲朔科技','字节跳动 · TikTok LIVE','手机百度 · 小说频道'][mode];
- $('topic').textContent=['从设计草图到工厂生产','从音视频体验到 TikTok LIVE','为小说频道找到第一批读者'][mode];
+ $('topic').textContent=['从设计草图到工厂生产','开播帧率从 18 到 24+','为小说频道找到第一批读者'][mode];
  document.querySelectorAll('.direct a').forEach((a,i)=>a.classList.toggle('current',i===mode));
  document.querySelectorAll('.slide').forEach((a,i)=>a.classList.toggle('active',i===mode));
- banner.querySelector('.cta').textContent=mode===1?'职业经历 ↗':'查看项目 ↗';banner.href=['aoshuo','live','search'][mode]+'.html';
+ banner.querySelector('.cta').textContent='查看项目 ↗';banner.href=['aoshuo','fps','search'][mode]+'.html';
  refresh()
 }
 function refresh(){
@@ -157,28 +140,4 @@ visual.onpointerup=e=>{if(start===null)return;start=null;if(Math.abs(drag)>35)sh
 visual.onpointercancel=()=>{start=null;drag=0;refresh()};
 banner.onclick=e=>{if(e.detail&&visual.contains(e.target)&&Math.abs(drag)>6)e.preventDefault();drag=0};
 show(0)
-</script><script>
-(()=>{
- const menu=document.querySelector('.project-nav'),trigger=menu.querySelector('button'),list=menu.querySelector('#project-list'),items=[...list.querySelectorAll('a')];
- let timer,hovered=false;
- function setOpen(open,hover=false){
-   clearTimeout(timer);hovered=open&&hover;list.hidden=!open;
-   trigger.setAttribute('aria-expanded',String(open))
- }
- trigger.onclick=()=>setOpen(list.hidden||hovered);
- menu.onpointerenter=e=>{if(e.pointerType==='mouse'&&list.hidden&&matchMedia('(hover:hover)').matches)setOpen(true,true)};
- menu.onpointerleave=()=>{if(hovered&&!menu.contains(document.activeElement))timer=setTimeout(()=>setOpen(false),160)};
- menu.onpointerover=()=>clearTimeout(timer);
- document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))setOpen(false)});
- document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setOpen(false)});
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&!list.hidden){setOpen(false);trigger.focus();return}
-   if(!menu.contains(e.target)||!['ArrowDown','ArrowUp'].includes(e.key))return;
-   e.preventDefault();setOpen(true);
-   const i=items.indexOf(e.target),d=e.key==='ArrowDown'?1:-1;
-   items[i===-1?(d>0?0:items.length-1):(i+d+items.length)%items.length].focus()
- });
- list.onclick=()=>setOpen(false);
- window.addEventListener('pageshow',()=>setOpen(false))
-})();
-</script></body></html>
+</script><script src="navigation.js"></script></body></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从短视频片段到长视频播放 · 百度视频搜索 · 杨贺林</title>
+<meta name="description" content="用户搜到一段影视剪辑后，有人想知道剧名，有人想接着看。我根据搜索行为和用户画像建立分群模型，推动研发上线原剧推荐和短视频推送。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ed5022'/%3E%3Cpath d='M10 9v22M29 9L17 20l12 11' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:35px}
+body{background:#fafaf7;color:#1c1c1a;font:16px/1.8 Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;--line:#dcdcd6}
+main,header,footer{width:min(1090px,89%);margin:auto}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible,.active{color:var(--tone)}
+header,.logo,nav,.next,footer,.resource{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.7px;gap:11px}.logo svg{width:34px}nav{gap:30px;font-size:14px}
+h1,h2,h3,p,dl,dd{margin:0}
+small,.idx{font:13px/1.5 monospace;letter-spacing:.04em;color:var(--tone)}
+.hero{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:6%;padding:65px 0 50px}
+h1{font-size:clamp(34px,3.55vw,51px);line-height:1.25;letter-spacing:-.055em;margin:17px 0}
+p,dd{color:#555550}
+.art svg{display:block;width:100%;border-radius:16px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:27px 0}
+.metrics div{padding-left:15%;border-left:1px solid var(--line)}
+.metrics div:first-child{padding:0;border:none}
+strong{display:block;font-size:35px;line-height:1.3;letter-spacing:-1.2px}
+.metrics span{color:#676762;font-size:14px}
+.body{display:grid;grid-template-columns:27% 1fr;gap:5%;padding:60px 0 0}
+aside{align-self:start;position:sticky;top:38px}
+aside b{font-size:19px}aside a{display:block;font-size:14px;margin-top:16px}aside a span{font:12px monospace;margin-right:13px}
+section{margin:0 0 52px;border-bottom:1px solid var(--line);padding-bottom:48px}
+h2{font-size:29px;margin:7px 0;line-height:1.4;letter-spacing:-.04em}
+dl{margin-top:24px;border-radius:12px;background:var(--wash);padding:4px 26px}
+dl div{display:grid;grid-template-columns:30% 1fr;gap:4%;font-size:15px;padding:20px 0}
+dl div+div{border-top:1px solid #0001}dt{font-weight:bold}
+.resource{flex-wrap:wrap;gap:14px;font-size:15px;margin-top:22px;color:var(--tone)}
+.next{background:var(--wash);padding:26px 30px;border-radius:14px;font-size:22px;font-weight:600}.next span{font-size:30px;color:var(--tone)}.next small{display:block}
+footer{font-size:14px;padding:35px 0 50px}
+@media(max-width:800px){.hero{display:block;padding:40px 0 26px}.art{margin-top:26px}.art svg{max-height:270px}.body{display:block;padding-top:32px}aside{position:static;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--line)}aside a{margin-top:10px}nav{gap:15px}nav a:last-child{display:none}.logo{font-size:17px;gap:5px}.logo svg{width:27px}header{height:70px}small{font-size:11px}.metrics{padding:19px 0}.metrics div{padding-left:9%}.metrics div:first-child{padding-right:4px}strong{font-size:clamp(16px,5vw,26px);letter-spacing:-.6px}.metrics span{font-size:12px;display:block;line-height:1.6;margin-top:6px}h2{font-size:25px}dl{padding:1px 20px}dl div{display:block}dd{margin-top:5px}section{margin-bottom:36px;padding-bottom:34px}.next{font-size:17px;padding:20px}.next span{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{aside,nav,footer,.next{display:none}.body{display:block}section{break-inside:avoid}dl div{padding:8px 0}}
+h1,h2{text-wrap:balance} @media(max-width:480px){h1{font-size:clamp(28px,7.9vw,34px)}}
+section, .body>div{min-width:0}
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden;font-size:14px;box-shadow:0 6px 20px #31251904}
+.lab header{height:auto;padding:18px 23px;width:100%;gap:12px;background:linear-gradient(110deg,var(--wash),#fff)}
+.lab h3{font-size:18px;line-height:1.5}
+.lab small{white-space:nowrap;font:12px Arial;color:var(--tone);border:1px solid currentColor;padding:5px 9px;border-radius:20px}
+.flow,.params,.output,.note{margin:20px 24px}
+.flow{display:flex;gap:24px}
+.flow div{position:relative;flex:1;text-align:center;background:#f6f6f3;border-radius:8px;padding:9px 3px;font-size:13px}
+.flow div:last-child{background:var(--wash);color:var(--tone);font-weight:bold}
+.flow div+div:before{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-20px;color:#86867d}
+.params,.choose,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.params{border-top:1px solid #ecece8;padding-top:18px}
+.choose{gap:6px}
+.lab button{background:white;border:1px solid var(--line);padding:7px 14px;font:inherit;font-size:13px;border-radius:20px;cursor:pointer;color:inherit}
+.lab button:hover{border-color:var(--tone)}
+.lab button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#fff}
+.slider{flex:1;min-width:190px;font-size:13px;gap:8px}
+.slider input{flex:1;min-width:52px;width:80px;accent-color:var(--tone);cursor:ew-resize}
+.slider output{color:var(--tone);font-weight:bold;font-variant-numeric:tabular-nums}
+.note{background:#f7f7f4;padding:12px 16px;border-left:3px solid var(--tone);color:#44443f;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stats div{padding:12px 15px;background:var(--wash);border-radius:9px;font-size:13px}
+.stats b{display:block;font-size:23px;letter-spacing:-.6px;color:var(--tone);font-variant-numeric:tabular-nums;line-height:1.4}
+.row{display:grid;grid-template-columns:105px 1fr 76px;align-items:center;gap:12px;font-size:13px;margin:10px 0}
+.row i{height:13px;background:#f0f0ec;border-radius:3px;overflow:hidden}
+.row em{display:block;height:100%;background:var(--tone);border-radius:3px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.lab svg{display:block;width:100%;height:auto}
+.lab table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:8px;border-bottom:1px solid #e9e9e5}
+.lab th{background:#f6f6f3;color:#595955}
+.lab .hot{color:var(--tone);font-weight:700;background:var(--wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.drawing{background:radial-gradient(#0001 .8px,transparent .9px) 0 0/12px 12px,#fafaf8;border-radius:10px}
+.report{padding:14px 18px;border:1px dashed #c9c9c2;border-radius:8px}
+.report b{color:var(--tone)}
+.lab h4{margin:10px 0 6px;font-size:14px}
+.lab+dl{background:none;padding:0;margin-top:12px}
+.lab+dl div{padding:14px 0}
+aside .guide{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@media(max-width:620px){
+.lab header{padding:14px}.lab h3{font-size:16px}.lab small{font-size:11px;padding:4px 7px}
+.flow,.params,.output,.note{margin:15px 13px}.flow{gap:16px}.flow div{font-size:12px;display:grid;align-items:center;line-height:1.5}.flow div+div:before{left:-14px}
+.lab button{padding:6px 9px;font-size:12px}.lab th,.lab td{padding:6px 3px;font-size:12px}
+.stats{gap:5px}.stats div{padding:9px 5px;font-size:11px}.stats b{font-size:clamp(14px,4.3vw,20px)}
+.row{grid-template-columns:77px 1fr 59px;gap:6px;font-size:12px}.split{grid-template-columns:1fr;gap:10px}
+.slider{min-width:100%}.note{padding:10px}.lab .report{font-size:13px}
+}
+@media print{.lab{break-inside:avoid}.lab *{print-color-adjust:exact}section{break-inside:auto}}
+
+
+</style><link rel="stylesheet" href="navigation.css"></head><body id="top" style="--tone:#2552c3;--wash:#eaf0fd">
+<header class="sitebar"><div class="shell"><a class="sitelogo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav aria-label="主导航"><a data-nav="home" href="index.html">首页</a><div class="navgroup"><a data-nav="career" href="index.html#career">职业经历</a><button aria-label="展开职业经历菜单" aria-expanded="false" aria-controls="career-list"></button><div class="navitems" id="career-list" hidden><a href="index.html#job-aukey">傲基 · 傲朔科技<span>2026 — 至今</span></a><a href="index.html#job-bytedance">字节跳动<span>2020 — 2025</span></a><a href="index.html#job-baidu">百度搜索<span>2017 — 2020</span></a><a href="index.html#career">完整时间线<span>→</span></a></div></div><div class="navgroup"><a data-nav="work" href="projects.html">项目作品</a><button aria-label="展开项目作品菜单" aria-expanded="false" aria-controls="work-list"></button><div class="navitems" id="work-list" hidden><a href="fps.html">开播帧率优化<span>字节跳动</span></a><a href="aoshuo.html">AI 家具设计与生产<span>傲朔科技</span></a><a href="cost.html">全球直播成本治理<span>字节跳动</span></a><a href="agent.html">数据分析 Agent<span>字节跳动</span></a><a href="video.html">视频搜索增长<span>百度搜索</span></a><a href="search.html">小说推荐与用户增长<span>百度搜索</span></a><a href="live.html">直播体验与实验科学<span>字节跳动</span></a><a href="projects.html">全部 24 个项目与专题<span>→</span></a></div></div><a class="contact" data-nav="contact" href="index.html#contact">联系我 ↗</a></nav></div></header>
+<main><div class="crumbs"><a href="projects.html">全部项目</a> / <a href="index.html#job-baidu">百度搜索</a> / <span>视频搜索增长</span></div><div class="hero"><div><small>百度视频搜索　·　2019.01 — 2020.03</small><h1>从短视频片段到长视频播放</h1><p>用户搜到一段影视剪辑后，有人想知道剧名，有人想接着看。我根据搜索行为和用户画像建立分群模型，推动研发上线原剧推荐和短视频推送。</p><br><small>UBS · 用户增长 · 北京</small></div><div class="art"><svg aria-hidden="true" viewBox="0 0 360 222" style="background:#e2eaff"><path d="M0 55H360M0 155H360M80 0V222M265 0V222" stroke="#cfdbff" stroke-dasharray="3 4"/><rect x="135" y="45" width="197" height="132" rx="12" fill="#1d45c5"/><path d="M220 80l42 25-42 25Z" fill="white"/><path d="M151 160h164" stroke="#708df1" stroke-width="4"/><path d="M151 160h71" stroke="#f9e696" stroke-width="4"/><rect x="26" y="31" width="93" height="162" rx="15" fill="#6c93ff" stroke="white" stroke-width="4"/><path d="M61 87l30 19-30 19Z" fill="white"/><circle cx="135" cy="109" r="23" fill="#ffdf74"/><path d="M122 109h24m-10-10 10 10-10 10" fill="none" stroke="#233e8e" stroke-width="3"/></svg></div></div>
+<div class="metrics"><div><strong>100 万+</strong><span>个人负责项目的日活增量</span></div><div><strong>0.8% → 1.5%</strong><span>短视频推送点击率</span></div><div><strong>170%+</strong><span>团队视频搜索日活增幅</span></div></div>
+<div class="body"><aside><b>增长策略</b><a href="#clips"><span>01</span>从片段到原剧</a><a href="#push"><span>02</span>热搜推送与搜索建议</a><p class="guide">个人项目的日活增量和团队整体增长分别统计。两项成果存在重叠，不能相加。</p></aside><div><section id="clips"><small>01 / 搜索与推荐</small><h2>如何让看过片段的人找到原剧？</h2><p>我分析视频搜索行为，结合用户画像划分人群，分别研究高频使用的老年用户和年轻用户的需求，再与研发团队把分析结果转化成产品入口。</p><dl><div><dt>产品改动</dt><dd>识别影视剧节选片段，在线推荐对应的原始剧集，让用户从短视频直接进入长视频。</dd></div><div><dt>上线结果</dt><dd>该功能上线后带来约 90 万的日活增量，计入我负责的视频搜索增长项目。</dd></div></dl></section><section id="push"><small>02 / 触达与复盘</small><h2>什么内容值得推给哪些人？</h2><p>我从热搜中选择短视频主题，再按内容匹配目标人群。每轮推送后复盘点击表现，用结果调整下一轮选题与人群。</p><dl><div><dt>点击率变化</dt><dd>推送点击率从 0.8% 提升至 1.5%，提高了 0.7 个百分点。</dd></div><div><dt>推广到搜索框</dt><dd>把选题和选人方法用于空搜索框里的推荐词，日均引流超过 10 万。该数字描述引流规模，与去重后的日活增量口径不同。</dd></div><div><dt>整体结果</dt><dd>我负责的项目合计带来超过 100 万日活增量。同期团队视频搜索日活增长超过 170%。</dd></div></dl></section></div></div><a class="next" href="search.html"><div><small>下一个项目 / 百度搜索</small>小说推荐与用户增长</div><span>→</span></a></main><footer><a href="projects.html">← 全部项目与专题</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const stages=[...document.querySelectorAll('section')],links=document.querySelectorAll('aside a');
+function highlight(){
+const current=stages.filter(s=>s.getBoundingClientRect().top<innerHeight*.35).length-1;
+links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)))
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+
+const digits=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+const bars=(rows,limit=Math.max(...rows.map(r=>r[1])))=>rows.map(([name,v,label,opacity=1])=>`<div class="row"><span>${name}</span><i><em style="width:${Math.min(100,100*v/(limit||1))}%;opacity:${opacity}"></em></i><b>${label??digits(v)}</b></div>`).join('');
+function table(head,rows,highlight=-1){
+return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight===i?'hot':'')+'">'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const split=(a,b)=>'<div class="split"><div>'+a+'</div><div>'+b+'</div></div>';
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const report=(a,b)=>`<div class="report"><b>${a}</b><p>${b}</p></div>`;
+const choice=(name,...opts)=>({name,opts,value:0});
+const slider=(name,value,min,max,unit,step=1)=>({name,value,min,max,unit,step});
+function demo(n,title,flow,controls,render){
+ const el=document.createElement('div');el.className='lab';
+ const panel=stages[n-1];panel.querySelector('dl').before(el);
+ el.innerHTML=`<header><h3>${title}</h3><small>模拟数据</small></header><div class="flow">${flow.map(x=>'<div>'+x+'</div>').join('')}</div><div class="params"></div><div class="output"></div><p class="note" aria-live="polite"></p>`;
+ const update=()=>{
+ const [html,note]=render(...controls.map(c=>c.value));
+ el.querySelector('.output').innerHTML=html;
+ el.querySelector('.note').textContent=note
+ };
+ controls.forEach(c=>{
+ const group=document.createElement(c.opts?'div':'label');
+ el.querySelector('.params').append(group);
+ if(c.opts){
+ group.className='choose';group.setAttribute('role','group');group.setAttribute('aria-label',c.name);
+ c.opts.forEach((opt,i)=>{
+ const b=document.createElement('button');b.textContent=opt;b.setAttribute('aria-pressed',i===c.value);
+ b.onclick=()=>{c.value=i;[...group.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));update()};
+ group.append(b)
+ })
+ }else{
+ group.className='slider';group.innerHTML=`${c.name}<input aria-label="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><output>${c.value}${c.unit}</output>`;
+ group.querySelector('input').oninput=e=>{c.value=+e.target.value;group.querySelector('output').textContent=c.value+c.unit;update()}
+ }
+ });
+ update()
+}
+
+demo(1,'从片段找到原剧',['搜索行为','用户分群','剧集匹配','原剧跳转'],[choice('示例搜索意图','寻找剧名','接着看下一集','随意浏览')],i=>{
+const [query,hint,action]=[['“这段探案视频是哪部剧？”','片段对应的剧名与集数','查看原剧'],['“第 8 集之后发生了什么？”','对应剧集与下一集入口','继续观看'],['“好看的悬疑片段”','保留片段浏览，提供相关剧集入口','浏览更多']][i];
+return [report('搜索词示例',query)+'<br>'+table(['推荐依据','示例入口'],[[hint,action]]),'示意不同搜索意图下的产品选择。搜索词和入口为演示文案，实际项目以搜索行为和用户画像划分人群。']});
+demo(2,'推送点击率变化意味着什么？',['热搜选题','画像匹配','推送触达','点击复盘'],[slider('发送量',100,10,500,' 万次',10),slider('优化后点击率',1.5,.5,3,'%',.1)],(n,r)=>{
+const a=n*80,b=Math.round(n*r*100);
+return [stats([digits(a),'基准点击次数'],[digits(b),'优化后点击次数'],[(b>a?'+':'')+digits(b-a),'点击变化'])+bars([['基准点击率',.8,'0.8%',.5],['调整后',r,r.toFixed(1)+'%']],3),'模拟点击次数 = 发送量 × 点击率。发送量可调，点击次数不等于去重用户数，不能直接当作日活增量。']});
+</script><script src="navigation.js"></script></body></html>

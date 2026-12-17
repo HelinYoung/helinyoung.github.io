@@ -109,27 +109,10 @@ aside a.cross{border-top:1px solid var(--line);padding-top:17px}
 .timeline b{display:block;font-size:19px;margin:5px 0}.timeline p{font-size:15px}
 @media(max-width:640px){.timeline{grid-template-columns:1fr;gap:20px}}
 
-body>header{position:relative;z-index:5}
-.project-nav{position:relative;--highlight:var(--accent,var(--tone))}
-.project-nav button{display:flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;background:none;border:0;padding:7px 0;font:inherit;cursor:pointer}
-.project-nav button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.project-nav button[aria-expanded=true]{color:var(--highlight)}
-.project-nav button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
-#project-list{position:absolute;top:100%;right:-14px;padding-top:9px;width:310px;max-width:100%}
-@media(min-width:801px){#project-list{max-width:none}}
-#project-list>div{background:#fff;border:1px solid var(--line);box-shadow:0 16px 42px #24241916;border-radius:15px;padding:6px}
-#project-list a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
-#project-list a:hover,#project-list a:focus-visible{color:var(--highlight);background:#f6f6f2}
-#project-list img{width:34px;height:34px;object-fit:contain;border-radius:9px;flex:none}
-#project-list .music{background:#111119;padding:2px;width:40px;height:30px;margin-inline:-3px}
-#project-list small{display:block;font:12px/1.6 Arial,sans-serif;color:#696964;letter-spacing:0}
-#project-list .all{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;margin:3px 6px 0;padding:11px 7px 7px;color:var(--highlight);font-size:13px}
-@media(max-width:800px){.project-nav{position:static}#project-list{top:calc(100% - 7px);right:0}body>header nav{font-size:13px}}
-@media(max-width:480px){body>header nav{font-size:clamp(12px,3.55vw,14px);gap:6px}#project-list{width:100%}body>header .logo{flex-shrink:0}}
-@media print{.project-nav{display:none}}
-#project-list>div{max-height:calc(100dvh - 132px);overflow:auto}#project-list a{padding:9px 12px} #project-list .all{font-size:14px}</style></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
-<header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><div class="project-nav"><button type="button" aria-expanded="false" aria-controls="project-list">精选项目</button><div id="project-list" hidden><div><a href="fps.html"><span style="color:#817b74;font:13px monospace">01</span><span><small>TikTok LIVE</small>开播帧率从 18 到 24+</span></a><a href="aoshuo.html"><span style="color:#817b74;font:13px monospace">02</span><span><small>傲朔科技</small>从设计草图到工厂生产</span></a><a href="cost.html"><span style="color:#817b74;font:13px monospace">03</span><span><small>TikTok LIVE</small>全球直播成本治理</span></a><a href="agent.html"><span style="color:#817b74;font:13px monospace">04</span><span><small>TikTok LIVE</small>数据分析 Agent</span></a><a class="all" href="projects.html">全部项目与专题 · 20<span>→</span></a></div></div></div><a href="live.html">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
-<main><div class="hero"><div><small>精选项目 / TikTok LIVE　·　2022.06 起</small><h1>全球直播成本治理</h1><p>一场连麦到底花了多少钱？我和团队把直播间的业务行为、技术服务与数据中心的账单关联起来，找到成本变化的原因，再通过实验评估优化收益。</p><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a></div><div class="art"><div class="brand"><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span></div></div></div><div class="metrics"><div><strong>5,000 万+</strong><span>年节省成本（元）</span></div><div><strong>15%</strong><span>项目成本降幅</span></div><div><strong>10%</strong><span>单位成本年化降幅</span></div></div><div class="body"><aside><b>精选项目</b><a href="#stage-3"><span>01</span>从连麦行为追到资源账单</a><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a><p class="guide">交互演示使用模拟数据。实际成果见经历和项目说明。</p></aside><div><section id="stage-3"><small>CASE STUDY / 01</small><h2>从连麦行为追到资源账单</h2><p>2022 年 6 月起，我负责直播成本控制，支持连麦扩量、预算和产品规划。2025 年上半年，我集中建设全球直播成本数据基础设施，把连麦行为关联到数据中心的账单。</p><dl><div><dt>分开看成本与收入</dt><dd>分别跟踪每分钟成本和每分钟打赏，避免营收增长掩盖资源消耗。在支持连麦扩量的同时，观察两项指标是否一起改善。</dd></div><div><dt>按画质敏感度分层</dt><dd>结合用户对画质变化的敏感程度和营收标签，确定哪些场景适合降低资源投入。结合区域和用户差异，为电商、本地生活等业务的流量分配提供建议。</dd></div><div><dt>资源归因模型</dt><dd>将用户、主播、直播间三个业务维度与服务、带宽、内容分发三个资源维度关联，定位开销来源。</dd></div><div><dt>预算与结算体系</dt><dd>贯通预算编制、执行监控和成本结算。发现异常后，沿服务链路追查消耗并提出优化方案。</dd></div><div><dt>策略验证与成本评估</dt><dd>成本优化项目每年节省超过 5,000 万元，成本下降 15%。按单位成本单独核算，年化降幅为 10%。三年后与抖音直播持平，连麦成本竞争力达到行业第一。</dd></div></dl></section></div></div><a class="next" href="search.html"><div><small>下一个项目 / 百度搜索</small>为小说频道找到第一批读者</div><span>→</span></a></main>
+
+</style><link rel="stylesheet" href="navigation.css"></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
+<header class="sitebar"><div class="shell"><a class="sitelogo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav aria-label="主导航"><a data-nav="home" href="index.html">首页</a><div class="navgroup"><a data-nav="career" href="index.html#career">职业经历</a><button aria-label="展开职业经历菜单" aria-expanded="false" aria-controls="career-list"></button><div class="navitems" id="career-list" hidden><a href="index.html#job-aukey">傲基 · 傲朔科技<span>2026 — 至今</span></a><a href="index.html#job-bytedance">字节跳动<span>2020 — 2025</span></a><a href="index.html#job-baidu">百度搜索<span>2017 — 2020</span></a><a href="index.html#career">完整时间线<span>→</span></a></div></div><div class="navgroup"><a data-nav="work" href="projects.html">项目作品</a><button aria-label="展开项目作品菜单" aria-expanded="false" aria-controls="work-list"></button><div class="navitems" id="work-list" hidden><a href="fps.html">开播帧率优化<span>字节跳动</span></a><a href="aoshuo.html">AI 家具设计与生产<span>傲朔科技</span></a><a href="cost.html">全球直播成本治理<span>字节跳动</span></a><a href="agent.html">数据分析 Agent<span>字节跳动</span></a><a href="video.html">视频搜索增长<span>百度搜索</span></a><a href="search.html">小说推荐与用户增长<span>百度搜索</span></a><a href="live.html">直播体验与实验科学<span>字节跳动</span></a><a href="projects.html">全部 24 个项目与专题<span>→</span></a></div></div><a class="contact" data-nav="contact" href="index.html#contact">联系我 ↗</a></nav></div></header>
+<main><div class="crumbs"><a href="projects.html">全部项目</a> / <a href="index.html#job-bytedance">字节跳动</a> / <span>全球直播成本治理</span></div><div class="hero"><div><small>精选项目 / TikTok LIVE　·　2022.06 起</small><h1>全球直播成本治理</h1><p>一场连麦到底花了多少钱？我和团队把直播间的业务行为、技术服务与数据中心的账单关联起来，找到成本变化的原因，再通过实验评估优化收益。</p></div><div class="art"><div class="brand"><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span></div></div></div><div class="metrics"><div><strong>5,000 万+</strong><span>年节省成本（元）</span></div><div><strong>15%</strong><span>项目成本降幅</span></div><div><strong>10%</strong><span>单位成本年化降幅</span></div></div><div class="body"><aside><b>精选项目</b><a href="#stage-3"><span>01</span>从连麦行为追到资源账单</a><p class="guide">交互演示使用模拟数据。实际成果见经历和项目说明。</p></aside><div><section id="stage-3"><small>CASE STUDY / 01</small><h2>从连麦行为追到资源账单</h2><p>2022 年 6 月起，我负责直播成本控制，支持连麦扩量、预算和产品规划。2025 年上半年，我集中建设全球直播成本数据基础设施，把连麦行为关联到数据中心的账单。</p><dl><div><dt>分开看成本与收入</dt><dd>分别跟踪每分钟成本和每分钟打赏，避免营收增长掩盖资源消耗。在支持连麦扩量的同时，观察两项指标是否一起改善。</dd></div><div><dt>按画质敏感度分层</dt><dd>结合用户对画质变化的敏感程度和营收标签，优化带宽与内容分发网络（CDN）的资源分配，确定哪些场景适合降低资源投入。结合区域和用户差异，为电商、本地生活等业务的流量分配提供建议。</dd></div><div><dt>资源归因模型</dt><dd>将用户、主播、直播间三个业务维度与服务、带宽、内容分发三个资源维度关联，定位开销来源。</dd></div><div><dt>预算与结算体系</dt><dd>贯通预算编制、执行监控和成本结算。发现异常后，沿服务链路追查消耗并提出优化方案。</dd></div><div><dt>策略验证与成本评估</dt><dd>成本优化项目每年节省超过 5,000 万元，成本下降 15%。按单位成本单独核算，年化降幅为 10%。三年后与抖音直播持平，连麦成本竞争力达到行业第一。</dd></div></dl></section></div></div><a class="next" href="agent.html"><div><small>下一个项目 / 字节跳动</small>数据分析 Agent</div><span>→</span></a></main>
 <footer><a href="projects.html">← 全部项目与专题</a><a href="#top">回到顶部 ↑</a></footer>
 <script>
 const stages=[...document.querySelectorAll('section')],links=document.querySelectorAll('aside a[href^="#"]');
@@ -179,28 +162,4 @@ function demo(n,title,flow,controls,render){
 demo(1,'一次连麦的成本归因',['连麦时长','带宽用量','资源账单','单位成本'],[slider('连麦时长',2000,100,5000,' 小时',100),slider('码率降幅',20,0,50,'%')],(h,r)=>{
 const gb=h*2*3600/8000,net=gb*.08,cdn=gb*.03,service=h*.04,k=1-r/100,a=net+cdn+service,b=(net+cdn)*k+service;
 return [stats([digits(gb*k)+' GB','优化后流量'],['$'+digits(a-b),'节省费用'],[(100*(1-b/a)).toFixed(1)+'%','单位成本降幅'])+bars([['优化前总额',a,'$'+digits(a),.4],['优化后总额',b,'$'+digits(b)]])+table(['资源','计费假设','优化前','优化后'],[['带宽','$0.08/GB',digits(net),digits(net*k)],['内容分发','$0.03/GB',digits(cdn),digits(cdn*k)],['计算服务','$0.04/h',digits(service),digits(service)]]),`以单路 2 Mbps 为基准，降低码率只影响流量费用。每小时成本从 $${(a/h).toFixed(3)} 降至 $${(b/h).toFixed(3)}。实际决策还要验证清晰度和卡顿。`]});
-</script><script>
-(()=>{
- const menu=document.querySelector('.project-nav'),trigger=menu.querySelector('button'),list=menu.querySelector('#project-list'),items=[...list.querySelectorAll('a')];
- let timer,hovered=false;
- function setOpen(open,hover=false){
-   clearTimeout(timer);hovered=open&&hover;list.hidden=!open;
-   trigger.setAttribute('aria-expanded',String(open))
- }
- trigger.onclick=()=>setOpen(list.hidden||hovered);
- menu.onpointerenter=e=>{if(e.pointerType==='mouse'&&list.hidden&&matchMedia('(hover:hover)').matches)setOpen(true,true)};
- menu.onpointerleave=()=>{if(hovered&&!menu.contains(document.activeElement))timer=setTimeout(()=>setOpen(false),160)};
- menu.onpointerover=()=>clearTimeout(timer);
- document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))setOpen(false)});
- document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setOpen(false)});
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&!list.hidden){setOpen(false);trigger.focus();return}
-   if(!menu.contains(e.target)||!['ArrowDown','ArrowUp'].includes(e.key))return;
-   e.preventDefault();setOpen(true);
-   const i=items.indexOf(e.target),d=e.key==='ArrowDown'?1:-1;
-   items[i===-1?(d>0?0:items.length-1):(i+d+items.length)%items.length].focus()
- });
- list.onclick=()=>setOpen(false);
- window.addEventListener('pageshow',()=>setOpen(false))
-})();
-</script></body></html>
+</script><script src="navigation.js"></script></body></html>

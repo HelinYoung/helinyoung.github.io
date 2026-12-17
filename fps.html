@@ -109,27 +109,10 @@ aside a.cross{border-top:1px solid var(--line);padding-top:17px}
 .timeline b{display:block;font-size:19px;margin:5px 0}.timeline p{font-size:15px}
 @media(max-width:640px){.timeline{grid-template-columns:1fr;gap:20px}}
 
-body>header{position:relative;z-index:5}
-.project-nav{position:relative;--highlight:var(--accent,var(--tone))}
-.project-nav button{display:flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;background:none;border:0;padding:7px 0;font:inherit;cursor:pointer}
-.project-nav button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.project-nav button[aria-expanded=true]{color:var(--highlight)}
-.project-nav button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
-#project-list{position:absolute;top:100%;right:-14px;padding-top:9px;width:310px;max-width:100%}
-@media(min-width:801px){#project-list{max-width:none}}
-#project-list>div{background:#fff;border:1px solid var(--line);box-shadow:0 16px 42px #24241916;border-radius:15px;padding:6px}
-#project-list a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
-#project-list a:hover,#project-list a:focus-visible{color:var(--highlight);background:#f6f6f2}
-#project-list img{width:34px;height:34px;object-fit:contain;border-radius:9px;flex:none}
-#project-list .music{background:#111119;padding:2px;width:40px;height:30px;margin-inline:-3px}
-#project-list small{display:block;font:12px/1.6 Arial,sans-serif;color:#696964;letter-spacing:0}
-#project-list .all{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;margin:3px 6px 0;padding:11px 7px 7px;color:var(--highlight);font-size:13px}
-@media(max-width:800px){.project-nav{position:static}#project-list{top:calc(100% - 7px);right:0}body>header nav{font-size:13px}}
-@media(max-width:480px){body>header nav{font-size:clamp(12px,3.55vw,14px);gap:6px}#project-list{width:100%}body>header .logo{flex-shrink:0}}
-@media print{.project-nav{display:none}}
-#project-list>div{max-height:calc(100dvh - 132px);overflow:auto}#project-list a{padding:9px 12px} #project-list .all{font-size:14px}</style></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
-<header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav><div class="project-nav"><button type="button" aria-expanded="false" aria-controls="project-list">精选项目</button><div id="project-list" hidden><div><a href="fps.html"><span style="color:#817b74;font:13px monospace">01</span><span><small>TikTok LIVE</small>开播帧率从 18 到 24+</span></a><a href="aoshuo.html"><span style="color:#817b74;font:13px monospace">02</span><span><small>傲朔科技</small>从设计草图到工厂生产</span></a><a href="cost.html"><span style="color:#817b74;font:13px monospace">03</span><span><small>TikTok LIVE</small>全球直播成本治理</span></a><a href="agent.html"><span style="color:#817b74;font:13px monospace">04</span><span><small>TikTok LIVE</small>数据分析 Agent</span></a><a class="all" href="projects.html">全部项目与专题 · 20<span>→</span></a></div></div></div><a href="live.html">职业经历</a><a href="index.html#contact">联系我 ↗</a></nav></header>
-<main><div class="hero"><div><small>精选项目 / TikTok LIVE　·　2023.01 — 2024.12</small><h1>开播帧率从 18 到 24+</h1><p>作为 TikTok LIVE 开播帧率项目的数据负责人，我从主播反映的卡顿入手，沿相机、特效、编码和推流排查瓶颈，推动开播时长提升 15%。</p><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a></div><div class="art"><div class="brand"><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span></div></div></div><div class="metrics"><div><strong>18 fps</strong><span>起点</span></div><div><strong>24+ fps</strong><span>优化后帧率</span></div><div><strong>+15%</strong><span>开播时长</span></div></div><div class="body"><aside><b>项目过程</b><a href="#analysis">01　为什么主播觉得画面卡？</a><a href="#results">02　哪些用户真正变得更流畅？</a><a class="cross" href="live.html">职业经历 · 字节跳动 ↗</a><p class="guide">交互演示采用模拟数据，项目实际结果见页首。</p></aside><div><section id="analysis"><small>01 / 发现问题</small><h2>为什么主播觉得画面卡？</h2><p>直播供给成为增长瓶颈时，我用问卷、线下横评和线上数据交叉验证。开播端平均帧率在 18 fps 左右，提升慢，与竞品差距也最大。团队把目标定在每秒 24 帧。</p><dl><div><dt>监控口径</dt><dd>同时观察开播可用性、码率、分辨率、帧率、功耗和发热，避免只看单个画质指标。</dd></div><div><dt>数据补齐</dt><dd>沿相机采集、特效处理、编码和推流补齐数据，把主播感受到的卡顿定位到具体环节。</dd></div></dl></section><section id="results"><small>02 / 推动优化</small><h2>哪些用户真正变得更流畅？</h2><p>我搭建用户状态转移矩阵，观察同一批用户在优化前后的状态变化。既看平均帧率，也看低帧率用户有没有改善。</p><dl><div><dt>推动工程改动</dt><dd>推动业务代码解耦，该项优化提升 4 帧。特效代码优化提升 3 帧。两项为各自观察的结果，整体项目以最终实测的 24+ fps 为准。</dd></div><div><dt>业务结果</dt><dd>最终开播帧率达到 24 fps 以上，开播时长提升 15%。</dd></div><div><dt>可复用产物</dt><dd>形成特效分析月报和发热归因月报，建立性能敏感标签，积累覆盖全球多种移动设备的曝光参数与运行效率数据。</dd></div></dl></section></div></div><a class="next" href="aoshuo.html"><div><small>下一个项目 / 傲朔科技</small>从设计草图到工厂生产</div><span>→</span></a></main>
+
+</style><link rel="stylesheet" href="navigation.css"></head><body id="top" style="--tone:#ac2350;--wash:#f7ecef">
+<header class="sitebar"><div class="shell"><a class="sitelogo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#ec5020" stroke-width="7"><path d="M6 4v32M25 4L11 20l14 16M37 5L24 20l13 15"/></svg>Kevin Yang</a><nav aria-label="主导航"><a data-nav="home" href="index.html">首页</a><div class="navgroup"><a data-nav="career" href="index.html#career">职业经历</a><button aria-label="展开职业经历菜单" aria-expanded="false" aria-controls="career-list"></button><div class="navitems" id="career-list" hidden><a href="index.html#job-aukey">傲基 · 傲朔科技<span>2026 — 至今</span></a><a href="index.html#job-bytedance">字节跳动<span>2020 — 2025</span></a><a href="index.html#job-baidu">百度搜索<span>2017 — 2020</span></a><a href="index.html#career">完整时间线<span>→</span></a></div></div><div class="navgroup"><a data-nav="work" href="projects.html">项目作品</a><button aria-label="展开项目作品菜单" aria-expanded="false" aria-controls="work-list"></button><div class="navitems" id="work-list" hidden><a href="fps.html">开播帧率优化<span>字节跳动</span></a><a href="aoshuo.html">AI 家具设计与生产<span>傲朔科技</span></a><a href="cost.html">全球直播成本治理<span>字节跳动</span></a><a href="agent.html">数据分析 Agent<span>字节跳动</span></a><a href="video.html">视频搜索增长<span>百度搜索</span></a><a href="search.html">小说推荐与用户增长<span>百度搜索</span></a><a href="live.html">直播体验与实验科学<span>字节跳动</span></a><a href="projects.html">全部 24 个项目与专题<span>→</span></a></div></div><a class="contact" data-nav="contact" href="index.html#contact">联系我 ↗</a></nav></div></header>
+<main><div class="crumbs"><a href="projects.html">全部项目</a> / <a href="index.html#job-bytedance">字节跳动</a> / <span>开播帧率优化</span></div><div class="hero"><div><small>精选项目 / TikTok LIVE　·　2023.01 — 2024.12</small><h1>开播帧率从 18 到 24+</h1><p>作为 TikTok LIVE 开播帧率项目的数据负责人，我从主播反映的卡顿入手，沿相机、特效、编码和推流排查瓶颈，推动开播时长提升 15%。</p></div><div class="art"><div class="brand"><span class="slide tt"><img src="brand/tiktok.png" alt="TikTok"><b>LIVE</b></span></div></div></div><div class="metrics"><div><strong>18 fps</strong><span>起点</span></div><div><strong>24+ fps</strong><span>优化后帧率</span></div><div><strong>+15%</strong><span>开播时长</span></div></div><div class="body"><aside><b>项目过程</b><a href="#analysis">01　为什么主播觉得画面卡？</a><a href="#results">02　哪些用户真正变得更流畅？</a><p class="guide">交互演示采用模拟数据，项目实际结果见页首。</p></aside><div><section id="analysis"><small>01 / 发现问题</small><h2>为什么主播觉得画面卡？</h2><p>直播供给成为增长瓶颈时，我用问卷、线下横评和线上数据交叉验证。开播端平均帧率在 18 fps 左右，提升慢，与竞品差距也最大。团队把目标定在每秒 24 帧。</p><dl><div><dt>监控口径</dt><dd>同时观察开播可用性、码率、分辨率、帧率、功耗和发热，避免只看单个画质指标。</dd></div><div><dt>数据补齐</dt><dd>沿相机采集、特效处理、编码和推流补齐数据，把主播感受到的卡顿定位到具体环节。</dd></div></dl></section><section id="results"><small>02 / 推动优化</small><h2>哪些用户真正变得更流畅？</h2><p>我搭建用户状态转移矩阵，观察同一批用户在优化前后的状态变化。既看平均帧率，也看低帧率用户有没有改善。</p><dl><div><dt>推动工程改动</dt><dd>通过 A/B 实验评估调整效果，结合码率自适应算法优化开播体验。推动业务代码解耦，该项优化提升 4 帧。特效代码优化提升 3 帧。两项为各自观察的结果，整体项目以最终实测的 24+ fps 为准。</dd></div><div><dt>业务结果</dt><dd>最终开播帧率达到 24 fps 以上，开播时长提升 15%。</dd></div><div><dt>可复用产物</dt><dd>形成特效分析月报和发热归因月报，建立性能敏感标签，积累覆盖全球多种移动设备的曝光参数与运行效率数据。</dd></div></dl></section></div></div><a class="next" href="aoshuo.html"><div><small>下一个项目 / 傲朔科技</small>AI 家具设计与生产</div><span>→</span></a></main>
 <footer><a href="projects.html">← 全部项目与专题</a><a href="#top">回到顶部 ↑</a></footer>
 <script>
 const stages=[...document.querySelectorAll('section')],links=document.querySelectorAll('aside a[href^="#"]');
@@ -183,28 +166,4 @@ return [stats([cap.toFixed(1),'估算帧率'],[budget.toFixed(1)+' ms','每帧�
 demo(2,'帧率状态转移矩阵',['同批设备','优化前','优化后','按行对比'],[choice('设备样本','全部设备','高负载样本')],i=>{
 const rows=i?[[50,35,15],[12,56,32],[6,15,79]]:[[20,45,35],[5,35,60],[2,8,90]];
 return [table(['前 / 后','低于 18','18–23','24+'],rows.map((r,j)=>[['低于 18','18–23','24+'][j],...r.map(v=>'<span style="display:block;text-align:center;background:rgba(187,30,86,'+v/240+')">'+v+'%</span>')])), '横向读每一行。原来低于 18 fps 的样本中，有 '+rows[0][2]+'% 在模拟优化后达到 24 fps。示例分档与比例仅用于解释方法。']});
-</script><script>
-(()=>{
- const menu=document.querySelector('.project-nav'),trigger=menu.querySelector('button'),list=menu.querySelector('#project-list'),items=[...list.querySelectorAll('a')];
- let timer,hovered=false;
- function setOpen(open,hover=false){
-   clearTimeout(timer);hovered=open&&hover;list.hidden=!open;
-   trigger.setAttribute('aria-expanded',String(open))
- }
- trigger.onclick=()=>setOpen(list.hidden||hovered);
- menu.onpointerenter=e=>{if(e.pointerType==='mouse'&&list.hidden&&matchMedia('(hover:hover)').matches)setOpen(true,true)};
- menu.onpointerleave=()=>{if(hovered&&!menu.contains(document.activeElement))timer=setTimeout(()=>setOpen(false),160)};
- menu.onpointerover=()=>clearTimeout(timer);
- document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))setOpen(false)});
- document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setOpen(false)});
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&!list.hidden){setOpen(false);trigger.focus();return}
-   if(!menu.contains(e.target)||!['ArrowDown','ArrowUp'].includes(e.key))return;
-   e.preventDefault();setOpen(true);
-   const i=items.indexOf(e.target),d=e.key==='ArrowDown'?1:-1;
-   items[i===-1?(d>0?0:items.length-1):(i+d+items.length)%items.length].focus()
- });
- list.onclick=()=>setOpen(false);
- window.addEventListener('pageshow',()=>setOpen(false))
-})();
-</script></body></html>
+</script><script src="navigation.js"></script></body></html>
