@@ -1,4 +1,19 @@
 (()=>{
+ function updateTenure(){
+   const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'numeric'}).formatToParts(new Date());
+   const value=t=>Number(parts.find(p=>p.type===t).value);
+   const now=value('year')*12+value('month');
+   function months(s){const [y,m]=s.split('-').map(Number);return y*12+m}
+   document.querySelectorAll('[data-since]').forEach(el=>{
+     const total=Math.max(0,(el.dataset.until?months(el.dataset.until):now)-months(el.dataset.since));
+     const years=Math.floor(total/12),rest=total%12;
+     el.textContent=[years&&years+' 年',rest&&rest+' 个月'].filter(Boolean).join(' ')||'不足 1 个月';
+   });
+ }
+ updateTenure();
+ window.addEventListener('pageshow',updateTenure);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateTenure()});
+
  const bar=document.querySelector('.sitebar');
  const groups=[...bar.querySelectorAll('.navgroup')];
  const buttons=groups.map(group=>group.querySelector('button'));
@@ -33,7 +48,7 @@
    let current='work';
    if(onHome){
      const reached=id=>document.getElementById(id).getBoundingClientRect().top<=145;
-     current=reached('career')?'career':reached('work')?'work':'home';
+     current=reached('career')?'career':reached('work')?'work':reached('skills')?'skills':'home';
      if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)current='contact';
    }
    for(const a of keys){

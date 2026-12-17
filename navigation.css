@@ -37,3 +37,47 @@ html{scroll-padding-top:116px}.shell{height:auto;display:block;position:relative
 .card .more:hover{text-decoration:underline}
 @media(max-width:800px){.body aside{padding:0 0 20px}}
 @media(max-width:480px){.metrics div{padding-left:6%}.metrics strong{font-size:clamp(14px,4.25vw,20px);letter-spacing:-.5px}.metrics span{font-size:11px}}
+.profile .mono{gap:8px;letter-spacing:0;font:16px/1.4 Arial,sans-serif}
+.profile .mono svg,.skill h3 svg{width:22px;flex:none;color:#d94719}
+.profile .mono b{font-size:21px;color:#282823;font-weight:600}
+.profile .mono span{color:#62625c}
+.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:38px;row-gap:28px}
+.skill{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:18px}
+.skill h3{margin:0;font-size:18px}
+.skill h3 a{display:flex;align-items:center;gap:9px}
+.skill h3 span{font-size:13px;font-weight:400;color:#696961;margin-left:auto;white-space:nowrap}
+.skill h3 a:hover span{color:inherit}
+.skill p{margin:8px 0 12px;font-size:14px;line-height:1.7;color:#60605b;flex:1}
+.skill>div{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.skill>div a,.skillrefs a{color:#be4119}
+.skill>div a:hover,.skillrefs a:hover{text-decoration:underline}
+.skillrefs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:15px;font-size:13px}
+.tenure time{display:block;white-space:nowrap}
+.tenure span{font-size:16px;font-weight:600;display:block;margin-top:5px}
+#career-list [data-since]{color:#55554f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.skillfilter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.filters b,.skillfilter b{margin-right:5px;font-size:14px}
+.skillfilter button{font-size:14px;border:1px solid #ccc;padding:6px 14px;border-radius:28px}
+.skillfilter button[aria-pressed=true]{color:white;background:#bc4019;border-color:#bc4019}
+.entry .applied{display:block;color:#67675f;font-size:12px;margin-top:7px}
+#empty{padding:42px 0}#empty button{color:#bc4019}
+@media(min-width:731px) and (max-width:1000px){.skillgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:621px) and (max-width:850px){.sitebar nav{gap:16px}.sitebar button{width:21px}.sitebar .contact{padding:6px 12px}}
+@media(max-width:730px){
+ .skillgrid{grid-template-columns:1fr;row-gap:20px}
+ .skill h3{font-size:17px}
+ .skill p{margin:6px 0}
+ .tenure{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+ .tenure time{padding:0}
+ .tenure span{font-size:14px;margin:0}
+ .profile .mono b{font-size:19px}.profile .mono span{font-size:15px}
+ .skillfilter{gap:6px}
+ .skillfilter button,.filters button{font-size:12px;padding:6px 9px}
+ .library .filters b,.skillfilter b{font-size:13px;margin-right:2px}
+}
+@media(max-width:390px){.sitebar nav{font-size:13px}.sitebar button{width:24px}.library .filters b,.skillfilter b{width:100%}#count{font-size:12px}}
+@media print{
+ #skills,.skillrefs{display:none!important}
+ .tenure{display:flex;float:right;align-items:center;gap:9px}
+ .tenure span,.tenure time{font-size:9pt;margin:0;padding:0}
+}
